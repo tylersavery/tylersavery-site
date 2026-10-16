@@ -14,6 +14,7 @@
 	let tapped = $state(false);
 	let showLine = $state(false);
 	let reduced = $state(false);
+	let instant = $state(false);
 	let coarse = $state(false);
 	let lifted = $state<string | null>(null);
 
@@ -26,6 +27,14 @@
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 		coarse = window.matchMedia('(pointer: coarse)').matches;
 		reduced = mq.matches;
+		// ?phase=tapped jumps to the end state with no transitions: for screenshots and OG renders.
+		if (new URLSearchParams(window.location.search).get('phase') === 'tapped') {
+			instant = true;
+			dealt = true;
+			tapped = true;
+			showLine = true;
+			return;
+		}
 		if (reduced) {
 			dealt = true;
 			showLine = true;
@@ -52,13 +61,13 @@
 	const mid = $derived((cards.length - 1) / 2);
 </script>
 
-<div class="hand" class:dealt class:tapped class:reduced style="--n:{cards.length}">
+<div class="hand" class:dealt class:tapped class:reduced class:instant style="--n:{cards.length}">
 	<ul class="fan">
 		{#each cards as card, i (card.slug)}
 			<li
 				class="slot"
 				class:lifted={lifted === card.slug}
-				style="--i:{i}; --d:{i - mid}; --rot:{(i - mid) * 9}deg; --tx:{(i - mid) * 150}px; --ty:{Math.abs(i - mid) * Math.abs(i - mid) * 11}px; --z:{cards.length - i}; --deal-delay:{DEAL_STAGGER * i}ms; --tap-delay:{TAP_STAGGER * i}ms"
+				style="--i:{i}; --d:{i - mid}; --rot:{(i - mid) * 9}deg; --ty:{Math.abs(i - mid) * Math.abs(i - mid) * 11}px; --z-fan:{i + 1}; --z-tapped:{cards.length - i}; --deal-delay:{DEAL_STAGGER * i}ms; --tap-delay:{TAP_STAGGER * i}ms"
 				onclickcapture={(e) => onSlotClick(e, card.slug)}
 			>
 				<Card {card} width="var(--hand-card-w)" />
@@ -74,6 +83,8 @@
 	.hand {
 		--hand-card-w: 300px;
 		--hand-card-h: calc(var(--hand-card-w) * 88 / 63);
+		/* Horizontal distance between neighbouring cards; --tx derives from it so the breakpoints can shrink it. */
+		--spread: 150px;
 		position: relative;
 		width: 100%;
 		max-width: 100vw;
@@ -95,7 +106,10 @@
 		top: 40px;
 		width: var(--hand-card-w);
 		margin-left: calc(var(--hand-card-w) / -2);
-		z-index: var(--z);
+		/* Fanned: the card to the right sits on top, so each name (top-left) shows.
+		   Tapped: the card to the left sits on top, so each title bar (now the right strip) shows. */
+		z-index: var(--z-fan);
+		--tx: calc(var(--d) * var(--spread));
 		--lift: 0px;
 		--tap: 0deg;
 		--scale: 1;
@@ -105,7 +119,10 @@
 		transition:
 			transform var(--tap-ms, 420ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--tap-delay),
 			z-index 0s;
-		will-change: transform;
+	}
+	.hand.instant .slot,
+	.hand.instant .line {
+		transition: none !important;
 	}
 
 	/* Before the deal: below the table edge, straight. */
@@ -120,6 +137,7 @@
 	/* Tapped: turned 90° like a permanent that has been used this turn. */
 	.hand.tapped .slot {
 		--tap: 90deg;
+		z-index: var(--z-tapped);
 	}
 
 	/* Hover, focus or a first touch untaps and lifts the card above its neighbours. */
@@ -157,9 +175,13 @@
 	@media (max-width: 1100px) {
 		.hand {
 			--hand-card-w: 260px;
+			--spread: 124px;
 		}
-		.slot {
-			--tx: calc(var(--d) * 124px);
+	}
+	@media (max-width: 900px) {
+		.hand {
+			--hand-card-w: 180px;
+			--spread: 80px;
 		}
 	}
 

@@ -15,9 +15,10 @@
 	<Hand cards={hand} />
 </section>
 
-<section id="table" class="table-row" aria-label="On the table">
+<!-- Class names here avoid Tailwind utility names (`table-row`, `grid`): Tailwind emits any utility it sees in markup. -->
+<section id="table" class="on-table" aria-label="On the table">
 	<h2>On the table</h2>
-	<ul class="grid">
+	<ul class="cards-grid">
 		{#each hand as card (card.slug)}
 			<li><Card {card} width="min(280px, 100vw - 32px)" /></li>
 		{/each}
@@ -33,7 +34,7 @@
 		max-width: 1400px;
 		margin: 0 auto;
 	}
-	.table-row {
+	.on-table {
 		max-width: 1400px;
 		margin: 48px auto 0;
 		padding: 0 24px;
@@ -48,7 +49,7 @@
 		color: var(--cream-45);
 		text-align: center;
 	}
-	.grid {
+	.cards-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 		gap: 28px 20px;
@@ -63,11 +64,11 @@
 		padding: 72px 16px 40px;
 	}
 	@media (max-width: 639px) {
-		.table-row {
+		.on-table {
 			margin-top: 24px;
 			padding: 0 16px;
 		}
-		.grid {
+		.cards-grid {
 			grid-template-columns: 1fr;
 		}
 		.pack-row {

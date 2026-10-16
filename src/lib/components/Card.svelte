@@ -371,10 +371,6 @@
 	.text.saga .flavor {
 		font-size: calc(3.2 * var(--u) * var(--display-scale, 1));
 	}
-	.pt.single i,
-	.pt.single b + small + i {
-		display: none;
-	}
 
 	.foot {
 		flex: 0 0 auto;
@@ -384,12 +380,15 @@
 		padding: 0 calc(1 * var(--u));
 	}
 	.collector {
+		max-width: 58%;
 		font-family: var(--font-mono, ui-monospace, monospace);
 		font-size: calc(2.2 * var(--u));
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: rgba(255, 255, 255, 0.62);
 		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	/* Power / toughness box, overlapping the bottom of the text box like the real thing. */
