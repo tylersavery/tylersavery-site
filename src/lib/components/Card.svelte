@@ -42,6 +42,10 @@
 	const collector = $derived(
 		[card.since, card.role.toLowerCase(), card.number].filter(Boolean).join(' · ')
 	);
+	const isSaga = $derived(card.kind === 'saga' && !!card.chapters?.length);
+	const artStyle = $derived(
+		`--art-pos:${card.art.position ?? 'center'}; --art-fit:${card.art.fit ?? 'cover'}; --art-bg:${card.art.bg ?? '#000'}`
+	);
 </script>
 
 <a
@@ -71,7 +75,7 @@
 				</span>
 			</header>
 
-			<div class="art">
+			<div class="art" style={artStyle}>
 				<img src={card.art.src} alt={card.art.alt} decoding="async" />
 			</div>
 
@@ -80,8 +84,15 @@
 				<span class="set set-{card.rarity}" title={card.rarity}><span></span></span>
 			</div>
 
-			<div class="text">
+			<div class="text" class:saga={isSaga}>
 				<p class="rules">{card.rules}</p>
+				{#if isSaga}
+					<ol class="chapters">
+						{#each card.chapters ?? [] as chapter, i (i)}
+							<li>{chapter}</li>
+						{/each}
+					</ol>
+				{/if}
 				{#if card.flavor}
 					<p class="flavor">{card.flavor}</p>
 				{/if}
@@ -91,11 +102,17 @@
 				<span class="collector">{collector}</span>
 			</footer>
 
-			<span class="pt">
-				<b>{card.power.value}</b><small>{card.power.label}</small>
-				<i>/</i>
-				<b>{card.toughness.value}</b><small>{card.toughness.label}</small>
-			</span>
+			{#if isSaga}
+				<span class="pt single">
+					<b>{card.power.value}</b><small>{card.power.label}</small>
+				</span>
+			{:else}
+				<span class="pt">
+					<b>{card.power.value}</b><small>{card.power.label}</small>
+					<i>/</i>
+					<b>{card.toughness.value}</b><small>{card.toughness.label}</small>
+				</span>
+			{/if}
 		</div>
 	</div>
 	<div class="sheen" aria-hidden="true"></div>
@@ -247,11 +264,15 @@
 			inset 0 0 0 1px rgba(0, 0, 0, 0.8),
 			0 0 0 1px rgba(255, 255, 255, 0.08);
 	}
+	.art {
+		background: var(--art-bg, #000);
+	}
 	.art img {
 		display: block;
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
+		object-fit: var(--art-fit, cover);
+		object-position: var(--art-pos, center);
 	}
 
 	.type {
@@ -326,6 +347,33 @@
 		font-style: italic;
 		font-size: calc(3.6 * var(--u) * var(--display-scale, 1));
 		opacity: 0.86;
+	}
+
+	/* Saga: chapters listed like the real card type, roman numerals in the display face. */
+	.text.saga {
+		gap: calc(1 * var(--u));
+		font-size: calc(3.1 * var(--u) * var(--body-scale, 1));
+	}
+	.chapters {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: calc(0.5 * var(--u));
+	}
+	.chapters li {
+		padding: calc(0.5 * var(--u)) 0 0;
+		border-top: 1px solid rgba(0, 0, 0, 0.12);
+		font-size: calc(2.9 * var(--u) * var(--body-scale, 1));
+		line-height: 1.25;
+	}
+	.text.saga .flavor {
+		font-size: calc(3.2 * var(--u) * var(--display-scale, 1));
+	}
+	.pt.single i,
+	.pt.single b + small + i {
+		display: none;
 	}
 
 	.foot {

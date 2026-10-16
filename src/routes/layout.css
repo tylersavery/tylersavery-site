@@ -1,75 +1,59 @@
 @import 'tailwindcss';
 
-/* Pairing A */
+/* Pairing A, chosen 2026-10-16 from the rendered specimen. */
 @import '@fontsource-variable/fraunces/opsz.css';
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
-/* Pairing B */
-@import '@fontsource-variable/cormorant-garamond/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-@import '@fontsource-variable/source-sans-3/wght.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
-/* Pairing C */
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
-@import '@fontsource-variable/instrument-sans/wght.css';
-@import '@fontsource-variable/geist-mono/wght.css';
 
 :root {
-	/* Default pairing until Tyler picks one. */
 	--font-display: 'Fraunces Variable', Georgia, serif;
 	--font-body: 'Inter Variable', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 	--display-scale: 1;
 	--body-scale: 1;
+
+	/* Ink on the table: cream, and the muted versions of it. */
+	--cream: #ead9bf;
+	--cream-70: rgba(234, 217, 191, 0.7);
+	--cream-45: rgba(234, 217, 191, 0.45);
+	--gold: #e7c36a;
 
 	/* Paper grain, used on card bars and text boxes. */
 	--paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-	/* Walnut figure: stretched fractal noise, tinted. */
-	--wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.11' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.24 0 0 0 0 0.13 0.42 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
-}
-
-.pair-a {
-	--font-display: 'Fraunces Variable', Georgia, serif;
-	--font-body: 'Inter Variable', system-ui, sans-serif;
-	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-	--display-scale: 1;
-	--body-scale: 1;
-}
-.pair-b {
-	--font-display: 'Cormorant Garamond Variable', Georgia, serif;
-	--font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
-	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-	/* Cormorant sets small; Source Sans a touch small. */
-	--display-scale: 1.16;
-	--body-scale: 1.05;
-}
-.pair-c {
-	--font-display: 'Instrument Serif', Georgia, serif;
-	--font-body: 'Instrument Sans Variable', system-ui, sans-serif;
-	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-	--display-scale: 1.1;
-	--body-scale: 1;
+	/* Walnut figure: long, low-frequency grain, warped by a second noise so it reads as wood, not brushing. */
+	--wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0016 0.028' numOctaves='4' seed='7' stitchTiles='stitch' result='g'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.0025' numOctaves='2' seed='3' stitchTiles='stitch' result='d'/%3E%3CfeDisplacementMap in='g' in2='d' scale='90' xChannelSelector='R' yChannelSelector='G' result='dg'/%3E%3CfeColorMatrix in='dg' values='0 0 0 0 0.42 0 0 0 0 0.25 0 0 0 0 0.13 0.55 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 
 html {
-	background-color: #1f120b;
+	background-color: #1c110a;
+	color-scheme: dark;
 }
 
-/* The table. Walnut, lit from above, vignetted, with plank seams. (`.table` is a Tailwind utility; hence the name.) */
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	color: var(--cream);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* The table: dark walnut, lit softly from above, vignetted, a plank seam every so often. (`.table` is a Tailwind utility; hence the name.) */
 .tabletop {
-	background-color: #22130c;
+	background-color: #22140c;
 	background-image:
-		radial-gradient(ellipse at 50% -10%, rgba(255, 196, 130, 0.14), transparent 55%),
-		radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.6) 100%),
-		repeating-linear-gradient(180deg, transparent 0 238px, rgba(0, 0, 0, 0.32) 238px 240px),
+		radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 190, 120, 0.1), transparent 70%),
+		radial-gradient(ellipse 80% 90% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
+		repeating-linear-gradient(
+			180deg,
+			transparent 0 318px,
+			rgba(0, 0, 0, 0.28) 318px 319px,
+			rgba(255, 255, 255, 0.025) 319px 320px
+		),
 		var(--wood);
 	background-size:
 		100% 100%,
 		100% 100%,
-		100% 240px,
-		1200px 800px;
+		100% 320px,
+		1600px 1000px;
 }

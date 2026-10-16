@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- VerifiedX card art. Brand composition, not illustration: navy field, ice-blue glow, the light wordmark. Never the cube (animated-only per brand/guidelines.md). Rendered by scripts/render-art.sh to static/cards/verifiedx/art.png at 1200×900. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<style>
+			html,
+			body {
+				margin: 0;
+				width: 1200px;
+				height: 900px;
+				overflow: hidden;
+				background: #0f1923;
+			}
+			.field {
+				position: relative;
+				width: 1200px;
+				height: 900px;
+				background:
+					radial-gradient(ellipse 60% 55% at 50% 52%, rgba(115, 196, 250, 0.22), transparent 70%),
+					radial-gradient(ellipse 90% 70% at 50% 110%, rgba(179, 157, 219, 0.1), transparent 70%),
+					#0f1923;
+			}
+			/* Fine grid, barely there. */
+			.grid {
+				position: absolute;
+				inset: 0;
+				background-image:
+					linear-gradient(rgba(115, 196, 250, 0.055) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(115, 196, 250, 0.055) 1px, transparent 1px);
+				background-size: 48px 48px;
+				background-position: 24px 18px;
+				mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
+				-webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
+			}
+			/* Thin concentric rings around the wordmark. */
+			.rings {
+				position: absolute;
+				inset: 0;
+			}
+			.rings circle {
+				fill: none;
+				stroke: rgba(115, 196, 250, 0.12);
+				stroke-width: 1;
+			}
+			.wordmark {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				width: 820px;
+				transform: translate(-50%, -50%);
+				filter: drop-shadow(0 0 28px rgba(115, 196, 250, 0.35));
+			}
+			.vignette {
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="field">
+			<div class="grid"></div>
+			<svg class="rings" viewBox="0 0 1200 900" aria-hidden="true">
+				<circle cx="600" cy="450" r="300" />
+				<circle cx="600" cy="450" r="420" />
+				<circle cx="600" cy="450" r="560" />
+			</svg>
+			<img class="wordmark" src="assets/vfx-wordmark-light.svg" alt="VerifiedX" />
+			<div class="vignette"></div>
+		</div>
+	</body>
+</html>

@@ -17,8 +17,8 @@ export const verifiedx: Card = {
 	flavor: 'Everything’s tapped.',
 	power: { value: '162', label: 'validators' },
 	toughness: { value: '4', label: 'years' },
-	art: { src: '/cards/verifiedx/vfx.jpg', alt: 'VerifiedX' },
+	art: { src: '/cards/verifiedx/art.jpg', alt: 'VerifiedX' },
 	links: [{ label: 'verifiedx.io', href: 'https://verifiedx.io' }],
-	accent: '#1b3a6b',
+	accent: '#2a567a',
 	number: '02/24'
 };

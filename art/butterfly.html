@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Butterfly card art. The neon wordmark on VFX navy with an orange-and-blue glow. Rendered by scripts/render-art.sh to static/cards/butterfly/art.png at 1200×900. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<style>
+			html,
+			body {
+				margin: 0;
+				width: 1200px;
+				height: 900px;
+				overflow: hidden;
+				background: #0f1923;
+			}
+			.field {
+				position: relative;
+				width: 1200px;
+				height: 900px;
+				background:
+					radial-gradient(ellipse 45% 50% at 28% 50%, rgba(247, 147, 26, 0.26), transparent 70%),
+					radial-gradient(ellipse 55% 55% at 68% 50%, rgba(30, 140, 230, 0.26), transparent 70%),
+					#0f1923;
+			}
+			.haze {
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(ellipse 70% 30% at 50% 70%, rgba(255, 255, 255, 0.04), transparent 70%);
+			}
+			.wordmark {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				width: 920px;
+				transform: translate(-50%, -52%);
+			}
+			.vignette {
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="field">
+			<div class="haze"></div>
+			<img class="wordmark" src="assets/butterfly-glow.png" alt="Butterfly" />
+			<div class="vignette"></div>
+		</div>
+	</body>
+</html>

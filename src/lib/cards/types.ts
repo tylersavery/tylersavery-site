@@ -19,13 +19,25 @@ export interface Stat {
 	label: string;
 }
 
+export interface Art {
+	src: string;
+	alt: string;
+	artist?: string;
+	/** CSS object-position, to nudge a tile inside the art box. Default "center". */
+	position?: string;
+	/** "cover" (default) crops to fill; "contain" letterboxes onto `bg`. */
+	fit?: 'cover' | 'contain';
+	/** Letterbox colour behind a "contain" tile. */
+	bg?: string;
+}
+
 export interface Card {
 	slug: string;
 	name: string;
 	kind: Kind;
 	/** "Legendary Company — Layer 1 · Bitcoin sidechain" */
 	typeLine: string;
-	/** Pips, in order. */
+	/** Pips, in order. Languages only. Empty for a saga. */
 	stack: Lang[];
 	rarity: Rarity;
 	/** Active right now. */
@@ -40,13 +52,13 @@ export interface Card {
 	flavor: string;
 	power: Stat;
 	toughness: Stat;
-	art: { src: string; alt: string; artist?: string };
+	art: Art;
 	links: { label: string; href: string }[];
 	/** Frame colour. */
 	accent: string;
 	/** Collector number in the set, "02/24". */
 	number?: string;
-	/** Saga only. */
+	/** Saga only: the chapters, in order. */
 	chapters?: string[];
 	/** The long story on the card page. */
 	body?: string;
