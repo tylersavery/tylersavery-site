@@ -260,8 +260,8 @@
 	}
 	.type-text {
 		font-weight: 600;
-		font-size: calc(3.3 * var(--u) * var(--body-scale, 1));
-		letter-spacing: 0.005em;
+		font-size: calc(3.1 * var(--u) * var(--body-scale, 1));
+		letter-spacing: 0;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;

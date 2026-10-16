@@ -18,7 +18,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main class="table">
+<main class="tabletop">
 	<h1>Specimen · VerifiedX</h1>
 
 	{#each shown as p (p.id)}
@@ -33,7 +33,7 @@
 </main>
 
 <style>
-	.table {
+	.tabletop {
 		min-height: 100vh;
 		padding: 32px 16px 64px;
 		color: #e9dcc7;
