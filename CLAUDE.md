@@ -23,3 +23,7 @@ Tyler's personal site rebuilt as a card table: every company and project is an M
 - Existing visuals only for card art.
 - Table surface is dark walnut.
 - Repo is public; Easter eggs findable in source is fine.
+
+## Gotchas
+
+- `tsconfig.json` repeats the `#lib` alias under `compilerOptions.paths`: Vite and tsc resolve it from `package.json` `imports`, but svelte-check (4.7) does not, and reports every `#lib` import in a `.svelte` file as missing without it.
