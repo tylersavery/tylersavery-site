@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/* Pairing A */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+/* Pairing B */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+/* Pairing C */
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
+:root {
+	/* Default pairing until Tyler picks one. */
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	--font-body: 'Inter Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--display-scale: 1;
+	--body-scale: 1;
+
+	/* Paper grain, used on card bars and text boxes. */
+	--paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+	/* Walnut figure: stretched fractal noise, tinted. */
+	--wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.07' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.25 0 0 0 0 0.14 0.75 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
+.pair-a {
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	--font-body: 'Inter Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--display-scale: 1;
+	--body-scale: 1;
+}
+.pair-b {
+	--font-display: 'Cormorant Garamond Variable', Georgia, serif;
+	--font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	/* Cormorant sets small; Source Sans a touch small. */
+	--display-scale: 1.16;
+	--body-scale: 1.05;
+}
+.pair-c {
+	--font-display: 'Instrument Serif', Georgia, serif;
+	--font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+	--display-scale: 1.1;
+	--body-scale: 1;
+}
+
+html {
+	background-color: #1f120b;
+}
+
+/* The table. Walnut, lit from above, vignetted, with plank seams. */
+.table {
+	background-color: #22130c;
+	background-image:
+		radial-gradient(ellipse at 50% -10%, rgba(255, 196, 130, 0.14), transparent 55%),
+		radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.6) 100%),
+		repeating-linear-gradient(180deg, transparent 0 238px, rgba(0, 0, 0, 0.32) 238px 240px),
+		var(--wood);
+	background-size:
+		100% 100%,
+		100% 100%,
+		100% 240px,
+		1200px 800px;
+}
