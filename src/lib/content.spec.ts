@@ -52,7 +52,7 @@ describe('site content', () => {
 		expect(slugs.length).toBeGreaterThan(0);
 		for (const slug of slugs) {
 			const file = join('static', 'logos', `${slug}.svg`);
-			if (!existsSync(file)) continue;
+			expect(existsSync(file), file).toBe(true);
 			const svg = readFileSync(file, 'utf8');
 			expect(svg, slug).not.toMatch(/<script|<foreignObject|<image/i);
 			const colours = svg.match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi) ?? [];

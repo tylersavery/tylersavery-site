@@ -147,7 +147,7 @@
 		<p>{person.intro}</p>
 	</section>
 
-	<section class="clients" aria-label="Clients">
+	<section id="clients" class="clients" aria-label="Clients">
 		<ul class="wrap">
 			{#each clients as client (client.slug)}
 				<li><Logo slug={client.slug} name={client.name} scale={client.scale} tone="light" /></li>
@@ -393,14 +393,15 @@
 		border-block: 1px solid var(--rule);
 		padding-block: 44px;
 	}
+	/* Three rows of five on desktop, in Tyler's order; five rows of three on phones. */
 	.clients ul {
 		list-style: none;
 		margin-block: 0;
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
 		align-items: center;
-		gap: 36px 56px;
+		justify-items: center;
+		gap: 40px 32px;
 	}
 	.clients li {
 		--logo-h: 30px;
@@ -602,11 +603,12 @@
 			padding-left: 30px;
 		}
 		.clients ul {
-			gap: 28px 32px;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 32px 20px;
 		}
 		.clients li {
 			--logo-h: 22px;
-			--logo-max-w: 96px;
+			--logo-max-w: 92px;
 		}
 		.tiles {
 			grid-template-columns: 1fr;

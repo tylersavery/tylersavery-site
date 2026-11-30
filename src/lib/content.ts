@@ -119,20 +119,25 @@ export const awards: Award[] = [
 	}
 ];
 
-// Mostly YA clients, from the projects on theyoungastronauts.com plus the vault's client list.
+// Tyler's list and order (2026-11-30): household brands, then media, then labels; three rows of five on desktop.
 // Logos live in static/logos/<slug>.svg, one colour; see static/logos/SOURCES.md.
+// Universal is the Universal Music Group mark and Warner is Warner Music Group (the labels row).
 export const clients: Client[] = [
+	{ slug: 'apple', name: 'Apple', scale: 1.05 },
 	{ slug: 'nike', name: 'Nike', scale: 0.8 },
+	{ slug: 'amazon', name: 'Amazon', scale: 1.0 },
+	{ slug: 'samsung', name: 'Samsung', scale: 0.75 },
+	{ slug: 'pepsi', name: 'Pepsi', scale: 1.2 },
+	{ slug: 'mcdonalds', name: "McDonald's", scale: 1.0 },
+	{ slug: 'red-bull', name: 'Red Bull', scale: 0.85 },
 	{ slug: 'nba', name: 'NBA', scale: 0.8 },
-	{ slug: 'drake-ovo-sound', name: 'Drake (OVO Sound)', scale: 1.05 },
-	{ slug: 'ariana-grande', name: 'Ariana Grande', scale: 1.15 },
-	{ slug: 'prime-video', name: 'Prime Video', scale: 1 },
-	{ slug: 'schitts-creek', name: "Schitt's Creek", scale: 1.1 },
-	{ slug: 'kids-in-the-hall', name: 'The Kids in the Hall', scale: 1 },
-	{ slug: 'beatport', name: 'Beatport', scale: 0.85 },
-	{ slug: 'surf', name: 'SURF Music', scale: 0.75 },
-	{ slug: 'musicounts', name: 'MusiCounts', scale: 1.1 },
-	{ slug: 'madison-wells', name: 'Madison Wells', scale: 1 }
+	{ slug: 'live-nation', name: 'Live Nation', scale: 0.9 },
+	{ slug: 'viacom', name: 'Viacom', scale: 0.75 },
+	{ slug: 'universal', name: 'Universal Music Group', scale: 1.35 },
+	{ slug: 'warner', name: 'Warner Music Group', scale: 1.0 },
+	{ slug: 'atlantic-records', name: 'Atlantic Records', scale: 1.3 },
+	{ slug: 'emi', name: 'EMI', scale: 0.75 },
+	{ slug: 'sandals', name: 'Sandals Resorts', scale: 1.15 }
 ];
 
 export const lanes: Lane[] = [
