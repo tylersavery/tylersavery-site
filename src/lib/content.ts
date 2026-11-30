@@ -38,7 +38,6 @@ export type Project = {
 	name: string;
 	role: string;
 	years: string;
-	proof?: string;
 	line: string;
 	href?: string;
 	/** Extra links shown beside the project, such as store listings. */
@@ -193,22 +192,20 @@ export const featured: Project[] = [
 		name: 'SURF Music',
 		role: 'CTO',
 		years: 'Five years',
-		proof: 'Five years as CTO',
 		line: 'The platform for music rights and deals, built from the ground up.',
 		href: 'https://discover.surf'
 	},
 	{
 		slug: 'hdreye',
 		name: 'HDReye',
-		role: 'Co-founder, backend',
+		role: 'Co-founder',
 		years: '2021–',
-		proof: '~176K signups',
 		line: ''
 	},
 	{
 		slug: 'storyplace',
 		name: 'Storyplace',
-		role: 'Partner, full stack',
+		role: 'CTO',
 		years: '2022',
 		line: ''
 	}
@@ -231,7 +228,6 @@ export const moreWork: Project[] = [
 		name: "Drake's Views",
 		role: 'The Young Astronauts',
 		years: '2016',
-		proof: 'Cannes Lion',
 		line: 'A meme generator for the album launch that the internet ran with.',
 		href: 'https://theyoungastronauts.com/projects/drakes-views'
 	},
@@ -317,7 +313,6 @@ export type CreativeWork = {
 	slug: string;
 	name: string;
 	role: string;
-	years: string;
 	kind: string;
 	line: string;
 	href?: string;
@@ -332,7 +327,6 @@ export const creative: CreativeWork[] = [
 		slug: 'a-theater-near-you',
 		name: 'A Theater Near You',
 		role: 'Writer & director',
-		years: '2009–',
 		kind: 'Feature film',
 		// PLACEHOLDER — Tyler writes
 		line: '',

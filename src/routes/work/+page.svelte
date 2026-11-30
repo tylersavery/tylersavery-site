@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { moreWork, person } from '#lib/content';
+	import { linkAttrs } from '#lib/links';
 </script>
 
 <svelte:head>
@@ -25,14 +26,17 @@
 			{#each moreWork as project (project.slug)}
 				<li>
 					<span class="name">
-						{#if project.href}<a href={project.href}>{project.name}</a>{:else}{project.name}{/if}
+						{#if project.href}<a href={project.href} {...linkAttrs(project.href)}>{project.name}</a
+							>{:else}{project.name}{/if}
 					</span>
 					<span class="role">{project.role}</span>
 					<span class="years">{project.years}</span>
 					<span class="line">
 						{#if project.redacted}<span class="bar" aria-label="Redacted"
 							></span>{:else}{project.line}{#if project.links}<span class="links"
-									>{#each project.links as link (link.href)}<a href={link.href}>{link.label}</a
+									>{#each project.links as link (link.href)}<a
+											href={link.href}
+											{...linkAttrs(link.href)}>{link.label}</a
 										>{/each}</span
 								>{/if}{/if}
 					</span>
@@ -171,5 +175,18 @@
 			display: flex;
 			margin-top: 4px;
 		}
+	}
+
+	/* Links go gold on hover with a quick fade. Last in the sheet, and [href] matches the specificity of the
+	   section rules that set link colours, so this wins on order. Links that are already gold go to ink. */
+	.page a[href] {
+		transition:
+			color 0.15s ease,
+			text-decoration-color 0.15s ease,
+			border-color 0.15s ease;
+	}
+	.page a[href]:hover {
+		color: var(--gold);
+		text-decoration-color: var(--gold);
 	}
 </style>

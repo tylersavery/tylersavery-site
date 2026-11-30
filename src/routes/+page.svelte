@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Logo from '#lib/Logo.svelte';
+	import { linkAttrs } from '#lib/links';
 	import {
 		awards,
 		awardsLead,
@@ -169,7 +170,7 @@
 					<p>{lane.blurb}</p>
 					<p class="links">
 						{#each lane.links as link (link.href)}
-							<a href={link.href}>{link.label}</a>
+							<a href={link.href} {...linkAttrs(link.href)}>{link.label}</a>
 						{/each}
 					</p>
 				</div>
@@ -184,13 +185,14 @@
 				<div class="head">
 					<p class="proof">{work.kind}</p>
 					<h3>
-						{#if work.href}<a href={work.href}>{work.name}</a>{:else}{work.name}{/if}
+						{#if work.href}<a href={work.href} {...linkAttrs(work.href)}>{work.name}</a
+							>{:else}{work.name}{/if}
 					</h3>
 				</div>
 				<div class="body">
-					<p class="prole">{work.role}&ensp;/&ensp;{work.years}</p>
+					<p class="prole">{work.role}</p>
 					{#if work.line}<p class="cline-s">{work.line}</p>{/if}
-					{#if work.href}<a class="visit" href={work.href}
+					{#if work.href}<a class="visit" href={work.href} {...linkAttrs(work.href)}
 							>{work.href.replace(/^https:\/\/(www\.)?/, '')} →</a
 						>{/if}
 				</div>
@@ -202,8 +204,7 @@
 		<h2 id="b-work" class="kicker">Selected work</h2>
 		<div class="tiles">
 			{#each featured as project (project.slug)}
-				<a class="tile" href={project.href ?? '/work'}>
-					<span class="proof">{project.proof ?? ''}</span>
+				<a class="tile" href={project.href ?? '/work'} {...linkAttrs(project.href)}>
 					<span class="pname">{project.name}</span>
 					<span class="prole">{project.role}</span>
 				</a>
@@ -215,7 +216,7 @@
 	<footer id="contact" class="contact wrap">
 		<p class="kicker">{contact.line}</p>
 		<a class="email" href="mailto:{contact.email}">{contact.email}</a>
-		<a class="book" href={contact.booking}>Book 30 minutes →</a>
+		<a class="book" href={contact.booking} {...linkAttrs(contact.booking)}>Book 30 minutes →</a>
 	</footer>
 </div>
 
@@ -420,6 +421,10 @@
 		padding: 36px 0;
 		border-top: 1px solid var(--rule);
 	}
+	.lanes article:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
 	.num {
 		font-family: var(--font-mono);
 		color: var(--gold);
@@ -508,9 +513,8 @@
 	.tile {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
-		padding: 24px;
-		min-height: 200px;
+		gap: 4px;
+		padding: 22px 24px;
 		background: #141416;
 		border: 1px solid var(--rule);
 		border-radius: 6px;
@@ -526,7 +530,6 @@
 		color: var(--gold);
 	}
 	.pname {
-		margin-top: auto;
 		font-family: var(--font-display);
 		font-size: 1.6rem;
 		letter-spacing: -0.01em;
@@ -618,12 +621,26 @@
 		.tiles {
 			grid-template-columns: 1fr;
 		}
-		.tile {
-			min-height: 140px;
-		}
 		.lanes,
 		.contact {
 			padding-block: 64px;
 		}
+	}
+
+	/* Links go gold on hover with a quick fade. Last in the sheet, and [href] matches the specificity of the
+	   section rules that set link colours, so this wins on order. Links that are already gold go to ink. */
+	.page a[href] {
+		transition:
+			color 0.15s ease,
+			text-decoration-color 0.15s ease,
+			border-color 0.15s ease;
+	}
+	.page a[href]:hover {
+		color: var(--gold);
+		text-decoration-color: var(--gold);
+	}
+	.page a.visit[href]:hover,
+	.page a.book[href]:hover {
+		color: var(--ink);
 	}
 </style>
