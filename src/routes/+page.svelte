@@ -161,7 +161,10 @@
 			<article>
 				<span class="num">0{i + 1}</span>
 				<div class="head">
-					<h2>{lane.name}</h2>
+					<h2>
+						{#if lane.href}<a href={lane.href} {...linkAttrs(lane.href)}>{lane.name}</a
+							>{:else}{lane.name}{/if}
+					</h2>
 					<p class="role">
 						{lane.role}{#if lane.since}&ensp;/&ensp;since {lane.since}{/if}
 					</p>
@@ -176,6 +179,19 @@
 				</div>
 			</article>
 		{/each}
+	</section>
+
+	<section class="work wrap" aria-labelledby="b-work">
+		<h2 id="b-work" class="kicker">Selected work</h2>
+		<div class="tiles">
+			{#each featured as project (project.slug)}
+				<a class="tile" href={project.href ?? '/work'} {...linkAttrs(project.href)}>
+					<span class="pname">{project.name}</span>
+					<span class="prole">{project.role}</span>
+				</a>
+			{/each}
+		</div>
+		<a class="more" href="/work">See more work →</a>
 	</section>
 
 	<section class="creative wrap" aria-labelledby="b-creative">
@@ -198,19 +214,6 @@
 				</div>
 			</article>
 		{/each}
-	</section>
-
-	<section class="work wrap" aria-labelledby="b-work">
-		<h2 id="b-work" class="kicker">Selected work</h2>
-		<div class="tiles">
-			{#each featured as project (project.slug)}
-				<a class="tile" href={project.href ?? '/work'} {...linkAttrs(project.href)}>
-					<span class="pname">{project.name}</span>
-					<span class="prole">{project.role}</span>
-				</a>
-			{/each}
-		</div>
-		<a class="more" href="/work">See more work →</a>
 	</section>
 
 	<footer id="contact" class="contact wrap">
@@ -431,6 +434,9 @@
 		font-size: 0.9rem;
 		padding-top: 10px;
 	}
+	.lanes h2 a {
+		text-decoration: none;
+	}
 	.lanes h2 {
 		font-family: var(--font-display);
 		font-weight: 400;
@@ -470,10 +476,7 @@
 		gap: 24px 48px;
 		align-items: end;
 		padding: 36px 0;
-		border-block: 1px solid var(--rule);
-	}
-	.creative article + article {
-		border-top: 0;
+		border-top: 1px solid var(--rule);
 	}
 	.creative h3 {
 		font-family: var(--font-display);

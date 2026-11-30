@@ -28,7 +28,8 @@ export type Lane = {
 	role: string;
 	since?: number;
 	blurb: string;
-	href: string;
+	/** The lane's primary site; its title links there. */
+	href?: string;
 	logo?: string;
 	links: LaneLink[];
 };
@@ -166,7 +167,6 @@ export const lanes: Lane[] = [
 		// PLACEHOLDER — Tyler writes
 		blurb:
 			'How I actually work, in public: the tools I build for myself, released as open source, and a channel teaching full-stack engineering.',
-		href: 'https://github.com/tylersavery',
 		links: [
 			{ label: 'Polaris', href: 'https://usepolaris.dev', note: 'open-source AI workflow' },
 			{
