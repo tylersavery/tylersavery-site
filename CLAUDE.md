@@ -1,29 +1,44 @@
 # tylersavery-site
 
-Tyler's personal site rebuilt as a card table: every company and project is an MTG-style trading card. Plan, decisions and content inventory live in the vault: `~/tybrain/projects/tylersavery-site/plan.md` (and `plan.digest.md` for Tyler's review answers).
+Tyler's personal site: a simple, near-text page that sells him. Awards first, client logos in one colour, his three lanes (The Young Astronauts, VerifiedX, Building in the open), a few called-out projects with SURF first, a `/work` list, and a small contact section. Decided 2026-11-30; it replaces the card-table concept, which lives on the `card-table` branch. Plan and fact inventory: `~/tybrain/projects/tylersavery-site/plan.md` (§0b rulings and §6 facts still apply; the card system does not).
 
 ## Run
 
 - Node 24 (`.nvmrc`); npm 11. npm 10 fails to resolve the vitest peer set.
-- `npm run dev` → **http://localhost:3550** (port pinned; never 3000).
+- `npm run dev` → **http://localhost:3550** (port pinned; never 3000). For Tyler's phone: `npm run dev -- --host 0.0.0.0` → the Mac's tailnet IP (`tailscale ip -4`), port 3550.
 - `npm run check`, `npm run build`, `npm test`.
 - SvelteKit 3 / Svelte 5 runes / Tailwind 4 / TypeScript. The adapter is configured in `vite.config.ts` (there is no `svelte.config.js`). Lib alias is `#lib`, not `$lib`.
 
+## Layout
+
+- `src/lib/content.ts`: every word and fact on the site. Pages only lay it out.
+- `src/lib/Logo.svelte`: one-colour marks from `static/logos/<slug>.svg` (inlined, `currentColor`); falls back to the name in type. `static/logos/SOURCES.md` records where each logo came from.
+- `/a`, `/b`, `/c`: the three directions under review (editorial white, dark with laurels, narrow text). `/` lists them. Once Tyler picks one it becomes `/` and the other two are deleted.
+- `/work`: the full project list (stub).
+
 ## Rules
 
-1. **Nothing is gated behind play.** Every fact is readable on the card faces with no interaction. The game layer rewards exploring; it never blocks.
-2. **Premium tabletop, not casual mobile game.** References: Wingspan, Everdell, Parks, a real MTG frame. Serious type, real product visuals (no generative-AI art), weight.
-3. **CSS first.** Cards, fans, flips and foil are CSS 3D. No WebGL anywhere except, maybe, the 404 die.
+1. **Close to text.** Type does the work. Images are client logos and, at most, real product visuals. No generative-AI imagery, no illustration, no WebGL.
+2. **Readable in 20 seconds on a phone.** Readers include founders and investors, and also non-technical people checking who he is: credible and warm, plain language, crypto explained without jargon.
+3. **Tyler writes all copy.** Code carries `// PLACEHOLDER — Tyler writes` until his lines land. Don't invent facts, awards, years or product descriptions; leave a line blank rather than guess.
+4. **Awards are phrased as his own work** ("work I've led"; he co-founded YA), with no hedging. Only confirmed awards ship: 2× Gold Clio, Cannes Lion (Bronze, Entertainment Lions for Music, 2017, Drake's Views), MTV VMA Best Pop Video (Ariana Grande "Problem", no year), Streamy Best Documentary, Fast Company Most Innovative Companies 2024 (SURF). No web-award slot: none were found. SURF's SXSW 2023 Innovation Awards nod was a finalist place, so if it's ever shown it says "finalist".
+5. **Logos are one colour**, black on light or white on dark, from real brand files only.
 
-## Standing rulings (Tyler, 2026-10-16)
+## Standing rulings
 
-- **Tyler writes all copy.** Rules text, flavor text, the spread-thin line. Code carries `// PLACEHOLDER — Tyler writes` until his lines land.
-- **No funding or budget numbers anywhere on the site.** No round sizes, no revenue, no contract values. Proof numbers that are cleared: YA awards, SURF five years as CTO, HDReye ~176K signups, Tyler Codes ~4K subscribers.
-- LION-S stays "a little more ominous": minimal, no detail.
-- Existing visuals only for card art.
-- Table surface is dark walnut.
-- Repo is public; Easter eggs findable in source is fine.
+- **No funding, budget or revenue numbers anywhere.** `content.spec.ts` guards it. Cleared proof numbers: YA awards, SURF five years as CTO, HDReye ~176K signups, Tyler Codes ~4K subscribers.
+- LION-S stays minimal and ominous: name and role, nothing else.
+- No personal or family details unless Tyler adds them.
+- Type pairing A: Fraunces / Inter / JetBrains Mono, self-hosted via fontsource.
+- GA4 `G-4LYDTTW159` in `src/app.html`.
+- The repo is public.
+
+## Ship
+
+- **Non-prod:** the dev server on the tailnet (above). No GitHub remote and no Vercel project for this repo yet.
+- **Prod:** `tylersavery.com` (www on Vercel, currently serving the old `tylersavery/tylersavery-website`). Creating the GitHub repo, a Vercel project, or re-pointing the domain: ask Tyler first (`~/bin/drawbridge ask`). Target: live by Fri 2026-12-04.
 
 ## Gotchas
 
 - `tsconfig.json` repeats the `#lib` alias under `compilerOptions.paths`: Vite and tsc resolve it from `package.json` `imports`, but svelte-check (4.7) does not, and reports every `#lib` import in a `.svelte` file as missing without it.
+- Tailwind 4 emits any utility-looking class name it sees (`table`, `table-row`, `contents`…). Prefer scoped, unambiguous class names.

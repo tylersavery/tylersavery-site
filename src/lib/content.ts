@@ -1,0 +1,332 @@
+// Everything the site says lives here. Tyler writes every line of copy: anything marked
+// `// PLACEHOLDER — Tyler writes` is a stand-in until his line lands.
+// Status on facts: 'cleared' = Tyler OK'd it publicly; 'confirm' = sourced but Tyler hasn't
+// confirmed the wording; 'open' = a slot only, nothing to show until he answers.
+
+export type FactStatus = 'cleared' | 'confirm' | 'open';
+
+export type Award = {
+	id: string;
+	count: number;
+	name: string;
+	detail?: string;
+	work?: string;
+	year?: number;
+	status: FactStatus;
+	/** Internal note on what is still unknown. Rendered only as a TBC marker, never as copy. */
+	question?: string;
+};
+
+export type Client = { slug: string; name: string };
+
+export type LaneLink = { label: string; href: string; note?: string };
+
+export type Lane = {
+	id: string;
+	name: string;
+	role: string;
+	since?: number;
+	blurb: string;
+	href: string;
+	logo?: string;
+	links: LaneLink[];
+};
+
+export type Project = {
+	slug: string;
+	name: string;
+	role: string;
+	years: string;
+	proof?: string;
+	line: string;
+	href?: string;
+	featured?: boolean;
+	/** LION-S stays minimal and ominous: name and role only. */
+	redacted?: boolean;
+};
+
+export const person = {
+	name: 'Tyler Savery',
+	// PLACEHOLDER — Tyler writes
+	headline: 'I build the technology behind work people remember.',
+	// PLACEHOLDER — Tyler writes
+	intro:
+		'Co-founder of The Young Astronauts and VerifiedX. Eighteen years shipping campaigns, platforms and products for artists, brands and founders.',
+	city: 'Toronto',
+	// PLACEHOLDER — Tyler writes. One or two sentences, read by founders and non-technical readers alike. No family details unless he adds them.
+	about:
+		'Based in Toronto. I lead technology for creative work and the companies built around it, and I have been doing it for eighteen years.'
+};
+
+// "Work I've led": Tyler co-founded YA, so the agency's awards are his work.
+// PLACEHOLDER — Tyler writes the framing line.
+export const awardsLead = "Work I've led has won";
+
+export const awards: Award[] = [
+	{
+		id: 'clio',
+		count: 2,
+		name: 'Gold Clio',
+		detail: 'Clio Awards',
+		work: 'The Young Astronauts',
+		status: 'cleared'
+	},
+	{
+		id: 'cannes',
+		count: 1,
+		name: 'Cannes Lion',
+		detail: 'Bronze, Entertainment Lions for Music',
+		work: "Drake's Views",
+		year: 2017,
+		status: 'cleared'
+	},
+	{
+		id: 'vma',
+		count: 1,
+		name: 'MTV VMA',
+		detail: 'Best Pop Video',
+		// A YA music video; credited on theyoungastronauts.com/projects/ariana-grande. Year unconfirmed, so none shown.
+		work: 'Ariana Grande, “Problem”',
+		status: 'cleared'
+	},
+	{
+		id: 'streamy',
+		count: 1,
+		name: 'Streamy',
+		detail: 'Best Documentary',
+		work: 'The Young Astronauts',
+		status: 'cleared'
+	},
+	{
+		id: 'fast-company',
+		count: 1,
+		name: 'Fast Company',
+		detail: 'Most Innovative Companies, Small and Mighty',
+		// Sources: discover.surf featured press; radiofacts.com/surf-music-fast-companys-top-innovator.
+		// SURF was also a SXSW 2023 Innovation Awards finalist (a finalist, not a win); not shown.
+		work: 'SURF Music',
+		year: 2024,
+		status: 'cleared'
+	}
+];
+
+// Mostly YA clients, from the projects on theyoungastronauts.com plus the vault's client list.
+// Logos live in static/logos/<slug>.svg, one colour; see static/logos/SOURCES.md.
+export const clients: Client[] = [
+	{ slug: 'nike', name: 'Nike' },
+	{ slug: 'nba', name: 'NBA' },
+	{ slug: 'drake', name: 'Drake' },
+	{ slug: 'ariana-grande', name: 'Ariana Grande' },
+	{ slug: 'prime-video', name: 'Prime Video' },
+	{ slug: 'schitts-creek', name: "Schitt's Creek" },
+	{ slug: 'kids-in-the-hall', name: 'The Kids in the Hall' },
+	{ slug: 'beatport', name: 'Beatport' },
+	{ slug: 'surf-music', name: 'SURF Music' },
+	{ slug: 'musicounts', name: 'MusiCounts' },
+	{ slug: 'madison-wells', name: 'Madison Wells' }
+];
+
+export const lanes: Lane[] = [
+	{
+		id: 'ya',
+		name: 'The Young Astronauts',
+		role: 'Co-founder, President & CTO',
+		since: 2008,
+		// PLACEHOLDER — Tyler writes
+		blurb:
+			'A creative and technology studio in Toronto and Los Angeles. Campaigns, film, design and the software underneath them.',
+		href: 'https://theyoungastronauts.com',
+		logo: 'young-astronauts',
+		links: [{ label: 'theyoungastronauts.com', href: 'https://theyoungastronauts.com' }]
+	},
+	{
+		id: 'vfx',
+		name: 'VerifiedX',
+		role: 'Co-founder',
+		// PLACEHOLDER — Tyler writes
+		blurb:
+			'Financial technology built on Bitcoin: a safer way for people to hold and move what they own.',
+		href: 'https://verifiedx.io',
+		logo: 'verifiedx',
+		links: [{ label: 'verifiedx.io', href: 'https://verifiedx.io' }]
+	},
+	{
+		id: 'open',
+		name: 'Building in the open',
+		role: 'Engineering, open source, AI workflow',
+		// PLACEHOLDER — Tyler writes
+		blurb:
+			'How I actually work, in public: the tools I build for myself, released as open source, and a channel teaching full-stack engineering.',
+		href: 'https://github.com/tylersavery',
+		links: [
+			{ label: 'Polaris', href: 'https://usepolaris.dev', note: 'open-source AI workflow' },
+			{
+				label: 'Tyler Codes',
+				href: 'https://www.youtube.com/@TylerCodes',
+				note: '~4K subscribers'
+			},
+			{ label: 'GitHub', href: 'https://github.com/tylersavery' }
+		]
+	}
+];
+
+// Years from the 2026-10-16 research pass (plan §0b Q12); several still to confirm with Tyler.
+// PLACEHOLDER — Tyler writes every `line`.
+export const projects: Project[] = [
+	{
+		slug: 'surf-music',
+		name: 'SURF Music',
+		role: 'CTO',
+		years: 'Five years',
+		proof: 'Five years as CTO',
+		line: 'The platform for music rights and deals, built from the ground up.',
+		href: 'https://discover.surf',
+		featured: true
+	},
+	{
+		slug: 'drakes-views',
+		name: "Drake's Views",
+		role: 'The Young Astronauts',
+		years: '2016',
+		proof: 'Cannes Lion',
+		line: 'A meme generator for the album launch that the internet ran with.',
+		href: 'https://theyoungastronauts.com/projects/drakes-views',
+		featured: true
+	},
+	{
+		slug: 'hdreye',
+		name: 'HDReye',
+		role: 'Co-founder, backend',
+		years: '2021–',
+		proof: '~176K signups',
+		line: '',
+		featured: true
+	},
+	{
+		slug: 'ariana-grande',
+		name: 'Ariana Grande',
+		role: 'The Young Astronauts',
+		years: 'Five years',
+		proof: 'MTV VMA',
+		line: '360° campaigns across music, video, identity and web.',
+		href: 'https://theyoungastronauts.com/projects/ariana-grande',
+		featured: true
+	},
+	{
+		slug: 'butterfly',
+		name: 'Butterfly',
+		role: 'Co-founder',
+		years: '2025–',
+		line: '',
+		href: 'https://befree.io'
+	},
+	{
+		slug: 'lion-s',
+		name: 'LION-S',
+		role: 'Acting CTO',
+		years: '2025–',
+		line: '',
+		redacted: true
+	},
+	{
+		slug: 'schitts-creek',
+		name: "Schitt's Creek",
+		role: 'The Young Astronauts',
+		years: 'Five seasons',
+		line: 'Title treatment and campaigns.',
+		href: 'https://theyoungastronauts.com/projects/schitts-creek'
+	},
+	{
+		slug: 'nike-nba',
+		name: 'Nike × NBA',
+		role: 'The Young Astronauts',
+		years: '',
+		line: '“Heart of the City” jersey campaign.',
+		href: 'https://theyoungastronauts.com/projects/nike-nba'
+	},
+	{
+		slug: 'kids-in-the-hall',
+		name: 'The Kids in the Hall',
+		role: 'The Young Astronauts',
+		years: '',
+		line: 'Key art and trailer for the Prime Video return.',
+		href: 'https://theyoungastronauts.com/projects/kids-in-the-hall'
+	},
+	{
+		slug: 'polaris',
+		name: 'Polaris',
+		role: 'Author',
+		years: '2026',
+		line: 'Open-source workflow for building software with AI agents.',
+		href: 'https://usepolaris.dev'
+	},
+	{
+		slug: 'tyler-codes',
+		name: 'Tyler Codes',
+		role: 'Creator',
+		years: '2023–',
+		proof: '~4K subscribers',
+		line: 'Full-stack engineering on YouTube.',
+		href: 'https://www.youtube.com/@TylerCodes'
+	},
+	{
+		slug: 'concours',
+		name: 'The Concours Club',
+		role: 'Lead developer',
+		years: '2019–',
+		line: 'Members app.'
+	},
+	{
+		slug: 'storyplace',
+		name: 'Storyplace',
+		role: 'Partner, full stack',
+		years: '2022',
+		line: ''
+	},
+	{
+		slug: 'beatport-capsule',
+		name: 'Beatport Capsule',
+		role: 'The Young Astronauts',
+		years: '2023–24',
+		line: ''
+	},
+	{
+		slug: 'musicounts',
+		name: 'MusiCounts',
+		role: 'The Young Astronauts',
+		years: '2021',
+		line: ''
+	},
+	{
+		slug: 'liminal-shift',
+		name: 'Liminal Shift',
+		role: 'Founder',
+		years: '2025',
+		line: ''
+	},
+	{
+		slug: 'atny',
+		name: 'A Theater Near You',
+		role: 'Writer & director',
+		years: '2009–',
+		line: 'A feature film, seventeen years in the making.'
+	}
+];
+
+export const featured = projects.filter((p) => p.featured);
+
+export const contact = {
+	// The old site's public address. tylersavery.com's registration was flagged canceled on
+	// 2026-11-19: confirm the domain (and its mail) before launch.
+	email: 'hi@tylersavery.com',
+	booking: 'https://calendar.app.google/8sdvKk4KWPtjzAKh7',
+	// PLACEHOLDER — Tyler writes
+	line: 'Building something? Tell me about it.'
+};
+
+/** Every string on the site, for the guard tests. */
+export function allCopy(): string[] {
+	return JSON.stringify({ person, awardsLead, awards, clients, lanes, projects, contact })
+		.split('"')
+		.filter((s) => s.trim().length > 0);
+}

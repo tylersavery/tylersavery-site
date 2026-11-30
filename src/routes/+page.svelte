@@ -1,78 +1,66 @@
 <script lang="ts">
-	import Card from '#lib/components/Card.svelte';
-	import Hand from '#lib/components/Hand.svelte';
-	import PackTeaser from '#lib/components/PackTeaser.svelte';
-	import { hand } from '#lib/cards';
+	// Review page while Tyler picks a direction; the chosen one becomes `/` and the rest go.
+	const directions = [
+		{
+			href: '/a',
+			name: 'A · Editorial',
+			line: 'White page. Awards as a row of five, clients in a logo grid, three lanes side by side.'
+		},
+		{
+			href: '/b',
+			name: 'B · Dark',
+			line: 'Awards first, set huge between laurels. White logos in a band, lanes as numbered rows.'
+		},
+		{
+			href: '/c',
+			name: 'C · Text',
+			line: 'One narrow column, close to plain text. Logos small and inline.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Tyler Savery</title>
-	<!-- PLACEHOLDER — Tyler writes the description -->
-	<meta name="description" content="Tyler Savery. Co-founder and CTO, several times over." />
+	<title>tylersavery.com · three directions</title>
 </svelte:head>
 
-<section class="hero" aria-label="The hand">
-	<Hand cards={hand} />
-</section>
-
-<!-- Class names here avoid Tailwind utility names (`table-row`, `grid`): Tailwind emits any utility it sees in markup. -->
-<section id="table" class="on-table" aria-label="On the table">
-	<h2>On the table</h2>
-	<ul class="cards-grid">
-		{#each hand as card (card.slug)}
-			<li><Card {card} width="min(280px, 100vw - 32px)" /></li>
+<main class="page">
+	<h1>tylersavery.com</h1>
+	<p>
+		Three directions for the new home page. Same content, different layout. All copy is placeholder.
+	</p>
+	<ul>
+		{#each directions as d (d.href)}
+			<li>
+				<a href={d.href}><strong>{d.name}</strong></a>
+				<span>{d.line}</span>
+			</li>
 		{/each}
+		<li><a href="/work"><strong>/work</strong></a><span>Stub of the full project list.</span></li>
 	</ul>
-</section>
-
-<section class="pack-row" aria-label="The booster pack">
-	<PackTeaser />
-</section>
+</main>
 
 <style>
-	.hero {
-		max-width: 1400px;
+	.page {
+		max-width: 36rem;
 		margin: 0 auto;
+		padding: 64px 16px;
+		line-height: 1.6;
 	}
-	.on-table {
-		max-width: 1400px;
-		margin: 48px auto 0;
-		padding: 0 24px;
-	}
-	h2 {
-		margin: 0 0 20px;
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
+	h1 {
+		font-family: var(--font-display);
 		font-weight: 500;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--cream-45);
-		text-align: center;
 	}
-	.cards-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 28px 20px;
-		justify-items: center;
-		margin: 0;
-		padding: 0;
+	ul {
 		list-style: none;
+		padding: 0;
 	}
-	.pack-row {
-		display: flex;
-		justify-content: center;
-		padding: 72px 16px 40px;
+	li {
+		display: grid;
+		gap: 2px;
+		padding: 14px 0;
+		border-top: 1px solid #ddd;
 	}
-	@media (max-width: 639px) {
-		.on-table {
-			margin-top: 24px;
-			padding: 0 16px;
-		}
-		.cards-grid {
-			grid-template-columns: 1fr;
-		}
-		.pack-row {
-			padding: 56px 16px 24px;
-		}
+	span {
+		color: #666;
 	}
 </style>

@@ -1,0 +1,441 @@
+<script lang="ts">
+	import Logo from '#lib/Logo.svelte';
+	import { awards, awardsLead, clients, contact, featured, lanes, person } from '#lib/content';
+
+	// Leaves along one side of a laurel: an arc of small ellipses, mirrored for the other side.
+	const leaves = Array.from({ length: 7 }, (_, i) => {
+		const t = i / 6;
+		const angle = Math.PI * (0.62 + t * 0.7);
+		return {
+			x: 30 + Math.cos(angle) * 24,
+			y: 32 - Math.sin(angle) * 24,
+			rot: (angle * 180) / Math.PI + 70
+		};
+	});
+</script>
+
+<svelte:head>
+	<title>{person.name}</title>
+	<meta name="theme-color" content="#0b0b0c" />
+</svelte:head>
+
+{#snippet laurel(flip: boolean)}
+	<svg class="laurel" class:flip viewBox="0 0 34 64" aria-hidden="true">
+		<path d="M30 60 C 8 50, 4 22, 18 4" fill="none" stroke="currentColor" stroke-width="1.2" />
+		{#each leaves as leaf, i (i)}
+			<ellipse
+				cx={leaf.x - 8}
+				cy={leaf.y + 2}
+				rx="2.6"
+				ry="6.4"
+				fill="currentColor"
+				transform="rotate({leaf.rot} {leaf.x - 8} {leaf.y + 2})"
+			/>
+		{/each}
+	</svg>
+{/snippet}
+
+<div class="page">
+	<header class="top wrap">
+		<a href="/b" class="mark">{person.name}</a>
+		<nav>
+			<a href="/work">Work</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</header>
+
+	<section class="awards wrap" aria-labelledby="b-awards">
+		<p id="b-awards" class="kicker">{awardsLead}</p>
+		<ol>
+			{#each awards as award (award.id)}
+				<li>
+					<span class="wreath">
+						{@render laurel(false)}
+						<span class="big">
+							{#if award.count > 1}<span class="times">{award.count}×</span>{/if}{award.name}
+						</span>
+						{@render laurel(true)}
+					</span>
+					<span class="meta">
+						{#if award.detail}<span>{award.detail}</span>{/if}
+						<span class="for"
+							>{award.work}{#if award.year}&ensp;{award.year}{/if}</span
+						>
+					</span>
+				</li>
+			{/each}
+		</ol>
+	</section>
+
+	<section class="intro wrap">
+		<h1>{person.headline}</h1>
+		<div>
+			<p>{person.intro}</p>
+			<p class="about">{person.about}</p>
+		</div>
+	</section>
+
+	<section class="clients" aria-label="Clients">
+		<ul class="wrap">
+			{#each clients as client (client.slug)}
+				<li><Logo slug={client.slug} name={client.name} tone="light" /></li>
+			{/each}
+		</ul>
+	</section>
+
+	<section class="lanes wrap" aria-label="What I do now">
+		{#each lanes as lane, i (lane.id)}
+			<article>
+				<span class="num">0{i + 1}</span>
+				<div class="head">
+					<h2>{lane.name}</h2>
+					<p class="role">
+						{lane.role}{#if lane.since}&ensp;/&ensp;since {lane.since}{/if}
+					</p>
+				</div>
+				<div class="body">
+					<p>{lane.blurb}</p>
+					<p class="links">
+						{#each lane.links as link (link.href)}
+							<a href={link.href}>{link.label}</a>
+						{/each}
+					</p>
+				</div>
+			</article>
+		{/each}
+	</section>
+
+	<section class="work wrap" aria-labelledby="b-work">
+		<h2 id="b-work" class="kicker">Selected work</h2>
+		<div class="tiles">
+			{#each featured as project (project.slug)}
+				<a class="tile" href={project.href ?? '/work'}>
+					<span class="proof">{project.proof ?? ''}</span>
+					<span class="pname">{project.name}</span>
+					<span class="prole">{project.role}</span>
+				</a>
+			{/each}
+		</div>
+		<a class="more" href="/work">See all work →</a>
+	</section>
+
+	<footer id="contact" class="contact wrap">
+		<p class="kicker">{contact.line}</p>
+		<a class="email" href="mailto:{contact.email}">{contact.email}</a>
+		<a class="book" href={contact.booking}>Book 30 minutes →</a>
+	</footer>
+</div>
+
+<style>
+	.page {
+		--ink: #f3f1ec;
+		--muted: #8b8a86;
+		--rule: #26262a;
+		--gold: #d8c08a;
+		--tbc: #f59e0b;
+		background: #0b0b0c;
+		color: var(--ink);
+		min-height: 100vh;
+	}
+	.wrap {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding-inline: 32px;
+	}
+	.kicker {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted);
+		font-weight: 400;
+		margin: 0 0 32px;
+	}
+
+	.top {
+		display: flex;
+		justify-content: space-between;
+		padding-block: 28px;
+	}
+	.mark {
+		text-decoration: none;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+	.top nav {
+		display: flex;
+		gap: 28px;
+	}
+	.top nav a {
+		text-decoration: none;
+		color: var(--muted);
+	}
+
+	.awards {
+		padding-block: 64px 96px;
+	}
+	.awards ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.awards li {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 24px;
+		padding: 14px 0;
+		border-top: 1px solid var(--rule);
+	}
+	.awards li:last-child {
+		border-bottom: 1px solid var(--rule);
+	}
+	.wreath {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+	}
+	.laurel {
+		width: clamp(18px, 2.6vw, 34px);
+		height: auto;
+		color: var(--gold);
+		flex: none;
+	}
+	.laurel.flip {
+		transform: scaleX(-1);
+	}
+	.big {
+		font-family: var(--font-display);
+		font-weight: 300;
+		font-size: clamp(1.9rem, 6.4vw, 5.2rem);
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+	.times {
+		color: var(--gold);
+		margin-right: 0.12em;
+	}
+	.meta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		text-align: right;
+		gap: 4px;
+		font-size: 0.9rem;
+		color: #c9c7c1;
+		flex: none;
+		max-width: 260px;
+	}
+	.meta .for {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+	}
+
+	.intro {
+		padding-block: 0 96px;
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 48px;
+		align-items: end;
+	}
+	.intro h1 {
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(2rem, 4vw, 3.2rem);
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		margin: 0;
+	}
+	.intro .about {
+		margin-top: 14px;
+		color: var(--muted);
+	}
+	.intro p {
+		color: #c9c7c1;
+		line-height: 1.6;
+		font-size: 1.05rem;
+		margin: 0;
+	}
+
+	.clients {
+		border-block: 1px solid var(--rule);
+		padding-block: 44px;
+	}
+	.clients ul {
+		list-style: none;
+		margin-block: 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 36px 56px;
+	}
+	.clients li {
+		--logo-h: 30px;
+		--logo-max-w: 130px;
+		opacity: 0.92;
+	}
+
+	.lanes {
+		padding-block: 96px;
+	}
+	.lanes article {
+		display: grid;
+		grid-template-columns: 80px 1fr 1fr;
+		gap: 24px;
+		padding: 36px 0;
+		border-top: 1px solid var(--rule);
+	}
+	.num {
+		font-family: var(--font-mono);
+		color: var(--gold);
+		font-size: 0.9rem;
+		padding-top: 10px;
+	}
+	.lanes h2 {
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+		letter-spacing: -0.02em;
+		line-height: 1.05;
+		margin: 0 0 10px;
+	}
+	.lanes .role {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin: 0;
+	}
+	.lanes .body p {
+		margin: 0 0 16px;
+		line-height: 1.6;
+		color: #c9c7c1;
+	}
+	.lanes .links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+	}
+	.lanes .links a {
+		color: var(--ink);
+		text-underline-offset: 4px;
+		text-decoration-color: var(--gold);
+	}
+
+	.work {
+		padding-block: 0 96px;
+	}
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+	}
+	.tile {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 24px;
+		min-height: 200px;
+		background: #141416;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		text-decoration: none;
+		transition: border-color 0.2s;
+	}
+	.tile:hover {
+		border-color: var(--gold);
+	}
+	.proof {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--gold);
+	}
+	.pname {
+		margin-top: auto;
+		font-family: var(--font-display);
+		font-size: 1.6rem;
+		letter-spacing: -0.01em;
+	}
+	.prole {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.more {
+		display: inline-block;
+		margin-top: 28px;
+		color: var(--ink);
+	}
+
+	.contact {
+		padding-block: 96px 120px;
+		border-top: 1px solid var(--rule);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+	}
+	.contact .kicker {
+		margin: 0;
+	}
+	.email {
+		font-family: var(--font-display);
+		font-weight: 300;
+		font-size: clamp(2rem, 7vw, 5rem);
+		letter-spacing: -0.03em;
+		text-decoration: none;
+		word-break: break-all;
+	}
+	.book {
+		color: var(--gold);
+		font-size: 1.1rem;
+	}
+
+	@media (max-width: 900px) {
+		.intro {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+		.lanes article {
+			grid-template-columns: 1fr;
+			gap: 12px;
+		}
+		.tiles {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (max-width: 560px) {
+		.wrap {
+			padding-inline: 16px;
+		}
+		.awards li {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 8px;
+		}
+		.meta {
+			align-items: flex-start;
+			text-align: left;
+			max-width: none;
+			padding-left: 30px;
+		}
+		.clients ul {
+			gap: 28px 32px;
+		}
+		.clients li {
+			--logo-h: 22px;
+			--logo-max-w: 96px;
+		}
+		.tiles {
+			grid-template-columns: 1fr;
+		}
+		.tile {
+			min-height: 140px;
+		}
+		.lanes,
+		.contact {
+			padding-block: 64px;
+		}
+	}
+</style>
