@@ -54,6 +54,15 @@
 		</nav>
 	</header>
 
+	<section class="welcome wrap" aria-label="Welcome">
+		{#if person.headshot}
+			<img class="headshot" src={person.headshot.src} alt={person.headshot.alt} />
+		{:else}
+			<div class="headshot empty" aria-hidden="true"><span>Headshot</span></div>
+		{/if}
+		<p>{person.welcome}</p>
+	</section>
+
 	<section class="awards wrap" aria-labelledby="b-awards">
 		<p id="b-awards" class="kicker">{awardsLead}</p>
 		<ol>
@@ -79,10 +88,7 @@
 
 	<section class="intro wrap">
 		<h1>{person.headline}</h1>
-		<div>
-			<p>{person.intro}</p>
-			<p class="about">{person.about}</p>
-		</div>
+		<p>{person.intro}</p>
 	</section>
 
 	<section class="clients" aria-label="Clients">
@@ -141,7 +147,7 @@
 				</a>
 			{/each}
 		</div>
-		<a class="more" href="/work">See all work →</a>
+		<a class="more" href="/work">See more work →</a>
 	</section>
 
 	<footer id="contact" class="contact wrap">
@@ -196,6 +202,42 @@
 		color: var(--muted);
 	}
 
+	.welcome {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 40px;
+		align-items: center;
+		padding-block: 48px 8px;
+	}
+	.headshot {
+		width: 168px;
+		height: 168px;
+		border-radius: 50%;
+		object-fit: cover;
+		display: block;
+	}
+	.headshot.empty {
+		display: grid;
+		place-items: center;
+		border: 1px dashed #4a4a50;
+		background: #141416;
+	}
+	.headshot.empty span {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.welcome p {
+		font-family: var(--font-display);
+		font-weight: 300;
+		font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+		max-width: 34ch;
+		margin: 0;
+	}
 	.awards {
 		padding-block: 64px 96px;
 	}
@@ -272,10 +314,6 @@
 		line-height: 1.08;
 		letter-spacing: -0.02em;
 		margin: 0;
-	}
-	.intro .about {
-		margin-top: 14px;
-		color: var(--muted);
 	}
 	.intro p {
 		color: #c9c7c1;
@@ -467,6 +505,15 @@
 	@media (max-width: 560px) {
 		.wrap {
 			padding-inline: 16px;
+		}
+		.welcome {
+			grid-template-columns: 1fr;
+			gap: 24px;
+			padding-top: 24px;
+		}
+		.headshot {
+			width: 112px;
+			height: 112px;
 		}
 		.awards li {
 			flex-direction: column;

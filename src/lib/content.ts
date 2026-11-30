@@ -54,9 +54,12 @@ export const person = {
 	intro:
 		'Co-founder of The Young Astronauts and VerifiedX. Eighteen years shipping campaigns, platforms and products for artists, brands and founders.',
 	city: 'Toronto',
-	// PLACEHOLDER — Tyler writes. One or two sentences, read by founders and non-technical readers alike. No family details unless he adds them.
-	about:
-		'Based in Toronto. I lead technology for creative work and the companies built around it, and I have been doing it for eighteen years.'
+	// PLACEHOLDER — Tyler writes. Two sentences at the top of the page: a welcome, then a little about him.
+	// Read by founders and non-technical readers alike. No family details unless he adds them.
+	welcome:
+		"Hi, I'm Tyler, and thanks for stopping by. I'm a technologist and founder in Toronto who has spent eighteen years building the things behind creative work, and I still love it.",
+	// Tyler sources the photo. Until it lands at this path, the page shows an empty frame.
+	headshot: null as { src: string; alt: string } | null
 };
 
 // "Work I've led": Tyler co-founded YA, so the agency's awards are his work.
