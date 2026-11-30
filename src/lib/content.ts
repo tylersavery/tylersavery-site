@@ -42,6 +42,18 @@ export type Project = {
 	href?: string;
 };
 
+// Canonical address and share-card details (the apex redirects to www).
+export const site = {
+	url: 'https://www.tylersavery.com',
+	name: 'Tyler Savery',
+	// From Tyler's approved intro.
+	description:
+		'Creative technologist and founder in Toronto who builds intuitive systems and interactive experiences.',
+	workDescription: 'Companies, clients and things built along the way.',
+	imageAlt:
+		'Tyler Savery, creative technologist and founder in Toronto. 2× Gold Clio, Cannes Lion, MTV VMA, Streamy, Fast Company.'
+};
+
 export const person = {
 	name: 'Tyler Savery',
 	// PLACEHOLDER — Tyler writes

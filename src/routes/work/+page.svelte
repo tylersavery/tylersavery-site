@@ -1,10 +1,12 @@
 <script lang="ts">
-	import { moreWork, person } from '#lib/content';
+	import { moreWork, person, site } from '#lib/content';
+	import Meta from '#lib/Meta.svelte';
 	import { linkAttrs } from '#lib/links';
 </script>
 
+<Meta title="More work · {site.name}" description={site.workDescription} path="/work" />
+
 <svelte:head>
-	<title>More work · {person.name}</title>
 	<meta name="theme-color" content="#0b0b0c" />
 </svelte:head>
 
@@ -20,7 +22,7 @@
 	<main class="wrap">
 		<h1>More work</h1>
 		<!-- PLACEHOLDER — Tyler writes the intro line and every project line. -->
-		<p class="sub">Companies, clients and things built along the way.</p>
+		<p class="sub">{site.workDescription}</p>
 
 		<ol>
 			{#each moreWork as project (project.slug)}

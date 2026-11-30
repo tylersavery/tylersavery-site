@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Logo from '#lib/Logo.svelte';
+	import Meta from '#lib/Meta.svelte';
 	import { linkAttrs } from '#lib/links';
 	import {
 		awards,
@@ -10,7 +11,8 @@
 		creativeTitle,
 		featured,
 		lanes,
-		person
+		person,
+		site
 	} from '#lib/content';
 
 	// One laurel branch: a curved stem with seven leaves (ellipses) along its outer side. The right one is its
@@ -71,8 +73,9 @@
 	};
 </script>
 
+<Meta title={site.name} description={site.description} path="/" />
+
 <svelte:head>
-	<title>{person.name}</title>
 	<meta name="theme-color" content="#0b0b0c" />
 </svelte:head>
 

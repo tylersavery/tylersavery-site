@@ -114,6 +114,12 @@ describe('site content', () => {
 		}
 	});
 
+	it('the share card exists at 1200x630', () => {
+		const png = readFileSync(join('static', 'og.png'));
+		expect(png.readUInt32BE(16)).toBe(1200);
+		expect(png.readUInt32BE(20)).toBe(630);
+	});
+
 	it('contact has the email and the booking link', () => {
 		expect(contact.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
 		expect(contact.booking).toBe('https://calendar.app.google/8sdvKk4KWPtjzAKh7');
