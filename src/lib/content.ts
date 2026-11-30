@@ -41,7 +41,8 @@ export type Project = {
 	proof?: string;
 	line: string;
 	href?: string;
-	featured?: boolean;
+	/** Extra links shown beside the project, such as store listings. */
+	links?: { label: string; href: string }[];
 	/** LION-S stays minimal and ominous: name and role only. */
 	redacted?: boolean;
 };
@@ -58,8 +59,12 @@ export const person = {
 	// Read by founders and non-technical readers alike. No family details unless he adds them.
 	welcome:
 		"Hi, I'm Tyler, and thanks for stopping by. I'm a technologist and founder in Toronto who has spent eighteen years building the things behind creative work, and I still love it.",
-	// Tyler sources the photo. Until it lands at this path, the page shows an empty frame.
-	headshot: null as { src: string; alt: string } | null
+	// Tyler's photo, rendered by scripts/headshot.py from assets/headshot-original.jpg into static/headshot/.
+	// Variants: 'grey-contrast' (default), 'grey', 'colour'. Switching is this one word.
+	headshot: { variant: 'grey-contrast', alt: 'Tyler Savery' } as {
+		variant: 'grey-contrast' | 'grey' | 'colour';
+		alt: string;
+	} | null
 };
 
 // "Work I've led": Tyler co-founded YA, so the agency's awards are his work.
@@ -174,9 +179,11 @@ export const lanes: Lane[] = [
 	}
 ];
 
-// Years from the 2026-10-16 research pass (plan §0b Q12); several still to confirm with Tyler.
-// PLACEHOLDER — Tyler writes every `line`.
-export const projects: Project[] = [
+// Lists and order are Tyler's (2026-11-30). Years are from the 2026-10-16 research pass; some are still to
+// confirm. PLACEHOLDER — Tyler writes every `line`. Don't invent facts; leave a line blank rather than guess.
+
+// Called out on the home page, in this order.
+export const featured: Project[] = [
 	{
 		slug: 'surf-music',
 		name: 'SURF Music',
@@ -184,8 +191,36 @@ export const projects: Project[] = [
 		years: 'Five years',
 		proof: 'Five years as CTO',
 		line: 'The platform for music rights and deals, built from the ground up.',
-		href: 'https://discover.surf',
-		featured: true
+		href: 'https://discover.surf'
+	},
+	{
+		slug: 'hdreye',
+		name: 'HDReye',
+		role: 'Co-founder, backend',
+		years: '2021–',
+		proof: '~176K signups',
+		line: ''
+	},
+	{
+		slug: 'storyplace',
+		name: 'Storyplace',
+		role: 'Partner, full stack',
+		years: '2022',
+		line: ''
+	}
+];
+
+// The More work page, in this order: recognisable names and award winners, then his ventures and
+// products, then smaller work.
+export const moreWork: Project[] = [
+	{
+		slug: 'dangerous-woman',
+		name: 'Dangerous Woman',
+		role: 'The Young Astronauts',
+		years: '',
+		// Ariana Grande case study. Not on theyoungastronauts.com as its own page; the link is YA's Ariana Grande page.
+		line: '',
+		href: 'https://theyoungastronauts.com/projects/ariana-grande'
 	},
 	{
 		slug: 'drakes-views',
@@ -194,51 +229,7 @@ export const projects: Project[] = [
 		years: '2016',
 		proof: 'Cannes Lion',
 		line: 'A meme generator for the album launch that the internet ran with.',
-		href: 'https://theyoungastronauts.com/projects/drakes-views',
-		featured: true
-	},
-	{
-		slug: 'hdreye',
-		name: 'HDReye',
-		role: 'Co-founder, backend',
-		years: '2021–',
-		proof: '~176K signups',
-		line: '',
-		featured: true
-	},
-	{
-		slug: 'ariana-grande',
-		name: 'Ariana Grande',
-		role: 'The Young Astronauts',
-		years: 'Five years',
-		proof: 'MTV VMA',
-		line: '360° campaigns across music, video, identity and web.',
-		href: 'https://theyoungastronauts.com/projects/ariana-grande',
-		featured: true
-	},
-	{
-		slug: 'butterfly',
-		name: 'Butterfly',
-		role: 'Co-founder',
-		years: '2025–',
-		line: '',
-		href: 'https://befree.io'
-	},
-	{
-		slug: 'lion-s',
-		name: 'LION-S',
-		role: 'Acting CTO',
-		years: '2025–',
-		line: '',
-		redacted: true
-	},
-	{
-		slug: 'schitts-creek',
-		name: "Schitt's Creek",
-		role: 'The Young Astronauts',
-		years: 'Five seasons',
-		line: 'Title treatment and campaigns.',
-		href: 'https://theyoungastronauts.com/projects/schitts-creek'
+		href: 'https://theyoungastronauts.com/projects/drakes-views'
 	},
 	{
 		slug: 'nike-nba',
@@ -249,6 +240,14 @@ export const projects: Project[] = [
 		href: 'https://theyoungastronauts.com/projects/nike-nba'
 	},
 	{
+		slug: 'schitts-creek',
+		name: "Schitt's Creek",
+		role: 'The Young Astronauts',
+		years: 'Five seasons',
+		line: 'Title treatment and campaigns.',
+		href: 'https://theyoungastronauts.com/projects/schitts-creek'
+	},
+	{
 		slug: 'kids-in-the-hall',
 		name: 'The Kids in the Hall',
 		role: 'The Young Astronauts',
@@ -257,42 +256,49 @@ export const projects: Project[] = [
 		href: 'https://theyoungastronauts.com/projects/kids-in-the-hall'
 	},
 	{
-		slug: 'polaris',
-		name: 'Polaris',
-		role: 'Author',
-		years: '2026',
-		line: 'Open-source workflow for building software with AI agents.',
-		href: 'https://usepolaris.dev'
+		slug: 'lion-s',
+		name: 'LION-S',
+		role: 'Acting CTO',
+		years: '2025–',
+		line: '',
+		redacted: true
 	},
 	{
-		slug: 'tyler-codes',
-		name: 'Tyler Codes',
-		role: 'Creator',
-		years: '2023–',
-		proof: '~4K subscribers',
-		line: 'Full-stack engineering on YouTube.',
-		href: 'https://www.youtube.com/@TylerCodes'
+		slug: 'bfly',
+		name: 'Bfly',
+		role: 'Co-founder',
+		years: '2025–',
+		line: '',
+		href: 'https://befree.io'
 	},
 	{
 		slug: 'concours',
 		name: 'The Concours Club',
 		role: 'Lead developer',
 		years: '2019–',
-		line: 'Members app.'
+		line: 'Members app.',
+		links: [
+			{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-concours-club/id1566606249' },
+			{
+				label: 'Google Play',
+				href: 'https://play.google.com/store/apps/details?id=com.shpdeveloper.concoursclub'
+			}
+		]
 	},
 	{
-		slug: 'storyplace',
-		name: 'Storyplace',
-		role: 'Partner, full stack',
-		years: '2022',
-		line: ''
-	},
-	{
-		slug: 'beatport-capsule',
-		name: 'Beatport Capsule',
+		slug: 'beatport',
+		name: 'Beatport',
 		role: 'The Young Astronauts',
 		years: '2023–24',
 		line: ''
+	},
+	{
+		slug: 'swehl',
+		name: 'Swehl',
+		role: 'The Young Astronauts',
+		years: '2022',
+		line: '',
+		href: 'https://theyoungastronauts.com/projects/swehl'
 	},
 	{
 		slug: 'musicounts',
@@ -300,25 +306,8 @@ export const projects: Project[] = [
 		role: 'The Young Astronauts',
 		years: '2021',
 		line: ''
-	},
-	{
-		slug: 'liminal-shift',
-		name: 'Liminal Shift',
-		role: 'Founder',
-		years: '2025',
-		line: ''
-	},
-	{
-		slug: 'a-theater-near-you',
-		name: 'A Theater Near You',
-		role: 'Writer & director',
-		years: '2009–',
-		line: 'A feature film, seventeen years in the making.',
-		href: 'https://www.atnymovie.com'
 	}
 ];
-
-export const featured = projects.filter((p) => p.featured);
 
 export type CreativeWork = {
 	slug: string;
@@ -365,7 +354,8 @@ export function allCopy(): string[] {
 		awards,
 		clients,
 		lanes,
-		projects,
+		featured,
+		moreWork,
 		creativeTitle,
 		creative,
 		contact

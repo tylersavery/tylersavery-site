@@ -102,7 +102,17 @@
 
 	<section class="welcome wrap" aria-label="Welcome">
 		{#if person.headshot}
-			<img class="headshot" src={person.headshot.src} alt={person.headshot.alt} />
+			<picture>
+				<source srcset="/headshot/{person.headshot.variant}.avif" type="image/avif" />
+				<img
+					class="headshot"
+					src="/headshot/{person.headshot.variant}.webp"
+					alt={person.headshot.alt}
+					width="168"
+					height="168"
+					fetchpriority="high"
+				/>
+			</picture>
 		{:else}
 			<div class="headshot empty" aria-hidden="true"><span>Headshot</span></div>
 		{/if}
@@ -490,7 +500,7 @@
 	}
 	.tiles {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(3, 1fr);
 		gap: 16px;
 	}
 	.tile {
@@ -565,9 +575,6 @@
 		.creative article {
 			grid-template-columns: 1fr;
 			gap: 16px;
-		}
-		.tiles {
-			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 	@media (max-width: 560px) {

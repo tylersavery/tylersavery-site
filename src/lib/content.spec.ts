@@ -1,7 +1,19 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allCopy, awards, clients, contact, creative, featured, lanes, projects } from './content';
+import {
+	allCopy,
+	awards,
+	clients,
+	contact,
+	creative,
+	featured,
+	lanes,
+	moreWork,
+	person
+} from './content';
+
+const projects = [...featured, ...moreWork];
 
 describe('site content', () => {
 	it('no funding, budget or revenue numbers anywhere', () => {
@@ -54,6 +66,24 @@ describe('site content', () => {
 		expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
 	});
 
+	it("Tyler's project lists, in his order", () => {
+		expect(featured.map((p) => p.slug)).toEqual(['surf-music', 'hdreye', 'storyplace']);
+		expect(moreWork.map((p) => p.name)).toEqual([
+			'Dangerous Woman',
+			"Drake's Views",
+			'Nike × NBA',
+			"Schitt's Creek",
+			'The Kids in the Hall',
+			'LION-S',
+			'Bfly',
+			'The Concours Club',
+			'Beatport',
+			'Swehl',
+			'MusiCounts'
+		]);
+		for (const text of allCopy()) expect(text).not.toMatch(/Butterfly/);
+	});
+
 	it('LION-S stays minimal', () => {
 		const lion = projects.find((p) => p.slug === 'lion-s');
 		expect(lion?.redacted).toBe(true);
@@ -66,6 +96,14 @@ describe('site content', () => {
 		expect(creative.length).toBeLessThanOrEqual(3);
 		for (const text of allCopy()) expect(text).not.toMatch(/\bATNY\b/);
 		expect(creative[0].name).toBe('A Theater Near You');
+	});
+
+	it('the headshot variant exists in both formats', () => {
+		if (!person.headshot) return expect(person.headshot).toBeNull();
+		for (const ext of ['avif', 'webp']) {
+			const file = join('static', 'headshot', `${person.headshot.variant}.${ext}`);
+			expect(existsSync(file), file).toBe(true);
+		}
 	});
 
 	it('contact has the email and the booking link', () => {

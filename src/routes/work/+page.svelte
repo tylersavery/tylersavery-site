@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { person, projects } from '#lib/content';
+	import { moreWork, person } from '#lib/content';
 </script>
 
 <svelte:head>
-	<title>Work · {person.name}</title>
+	<title>More work · {person.name}</title>
 	<meta name="theme-color" content="#0b0b0c" />
 </svelte:head>
 
@@ -17,12 +17,12 @@
 	</header>
 
 	<main class="wrap">
-		<h1>Work</h1>
+		<h1>More work</h1>
 		<!-- PLACEHOLDER — Tyler writes the intro line and every project line. -->
 		<p class="sub">Companies, clients and things built along the way.</p>
 
 		<ol>
-			{#each projects as project (project.slug)}
+			{#each moreWork as project (project.slug)}
 				<li>
 					<span class="name">
 						{#if project.href}<a href={project.href}>{project.name}</a>{:else}{project.name}{/if}
@@ -31,7 +31,10 @@
 					<span class="years">{project.years}</span>
 					<span class="line">
 						{#if project.redacted}<span class="bar" aria-label="Redacted"
-							></span>{:else}{project.line}{/if}
+							></span>{:else}{project.line}{#if project.links}<span class="links"
+									>{#each project.links as link (link.href)}<a href={link.href}>{link.label}</a
+										>{/each}</span
+								>{/if}{/if}
 					</span>
 				</li>
 			{/each}
@@ -125,6 +128,16 @@
 		font-size: 0.75rem;
 		color: var(--gold);
 	}
+	.links {
+		display: inline-flex;
+		gap: 14px;
+		margin-left: 12px;
+	}
+	.links a {
+		color: var(--ink);
+		text-underline-offset: 3px;
+		text-decoration-color: var(--gold);
+	}
 	.bar {
 		display: inline-block;
 		width: 9em;
@@ -152,6 +165,11 @@
 		}
 		.line:empty {
 			display: none;
+		}
+		.links {
+			margin-left: 0;
+			display: flex;
+			margin-top: 4px;
 		}
 	}
 </style>
