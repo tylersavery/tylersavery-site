@@ -10,7 +10,7 @@ SRC = ROOT / 'assets' / 'headshot-original.jpg'
 OUT = ROOT / 'static' / 'headshot'
 SIZE = 336  # 2x the 168px desktop frame
 # Square crop centred on the face (the photo's subject sits left of centre).
-CROP = (90, 120, 790, 820)
+CROP = (0, 50, 900, 950)
 
 # Levels for the contrast variant: black point and white point on 0-255 luminance. The white point sits under
 # the backdrop's grey (about 215-235), so the backdrop lifts to near white while skin and the sweater keep detail.
