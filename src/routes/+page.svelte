@@ -12,16 +12,62 @@
 		person
 	} from '#lib/content';
 
-	// Leaves along one side of a laurel: an arc of small ellipses, mirrored for the other side.
+	// One laurel branch: a curved stem with seven leaves (ellipses) along its outer side. The right one is its
+	// mirror. The viewBox is fitted to the drawn ink so no leaf is clipped and the box edge is the ink edge,
+	// which keeps the gap to the text exact.
+	const LEAF_RX = 2.6;
+	const LEAF_RY = 6.4;
+	const STEM_WIDTH = 1.2;
+	const STEM = { p0: [30, 60], p1: [8, 50], p2: [4, 22], p3: [18, 4] } as const;
 	const leaves = Array.from({ length: 7 }, (_, i) => {
-		const t = i / 6;
-		const angle = Math.PI * (0.62 + t * 0.7);
+		const angle = Math.PI * (0.62 + (i / 6) * 0.7);
 		return {
-			x: 30 + Math.cos(angle) * 24,
-			y: 32 - Math.sin(angle) * 24,
+			x: 22 + Math.cos(angle) * 24,
+			y: 34 - Math.sin(angle) * 24,
 			rot: (angle * 180) / Math.PI + 70
 		};
 	});
+	const laurelBox = (() => {
+		let x0 = Infinity,
+			y0 = Infinity,
+			x1 = -Infinity,
+			y1 = -Infinity;
+		const grow = (x: number, y: number, hx: number, hy: number) => {
+			x0 = Math.min(x0, x - hx);
+			x1 = Math.max(x1, x + hx);
+			y0 = Math.min(y0, y - hy);
+			y1 = Math.max(y1, y + hy);
+		};
+		for (const leaf of leaves) {
+			const t = (leaf.rot * Math.PI) / 180;
+			const hx = Math.hypot(LEAF_RX * Math.cos(t), LEAF_RY * Math.sin(t));
+			const hy = Math.hypot(LEAF_RX * Math.sin(t), LEAF_RY * Math.cos(t));
+			grow(leaf.x, leaf.y, hx, hy);
+		}
+		const { p0, p1, p2, p3 } = STEM;
+		for (let i = 0; i <= 200; i++) {
+			const t = i / 200,
+				u = 1 - t;
+			const x =
+				u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
+			const y =
+				u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+			grow(x, y, STEM_WIDTH / 2, STEM_WIDTH / 2);
+		}
+		return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+	})();
+	const viewBox = `${laurelBox.x} ${laurelBox.y} ${laurelBox.w} ${laurelBox.h}`;
+	const stemPath = `M${STEM.p0} C ${STEM.p1}, ${STEM.p2}, ${STEM.p3}`;
+
+	// Optical spacing. Every award ends in a short lowercase letter, which leaves an empty pocket above the
+	// x-height next to the right laurel, so equal measured gaps look wider on the right. Each value pulls the
+	// right laurel in by that much (em), measured per award so the two gaps read as equal.
+	// Measured 2026-11-30 at 1440 and 390 wide (scanline-averaged gap, both widths averaged).
+	const opticalPull: Record<string, number> = {
+		clio: -0.022,
+		vma: -0.008,
+		streamy: 0.025
+	};
 </script>
 
 <svelte:head>
@@ -30,16 +76,16 @@
 </svelte:head>
 
 {#snippet laurel(flip: boolean)}
-	<svg class="laurel" class:flip viewBox="0 0 34 64" aria-hidden="true">
-		<path d="M30 60 C 8 50, 4 22, 18 4" fill="none" stroke="currentColor" stroke-width="1.2" />
+	<svg class="laurel" class:flip {viewBox} aria-hidden="true">
+		<path d={stemPath} fill="none" stroke="currentColor" stroke-width={STEM_WIDTH} />
 		{#each leaves as leaf, i (i)}
 			<ellipse
-				cx={leaf.x - 8}
-				cy={leaf.y + 2}
-				rx="2.6"
-				ry="6.4"
+				cx={leaf.x}
+				cy={leaf.y}
+				rx={LEAF_RX}
+				ry={LEAF_RY}
 				fill="currentColor"
-				transform="rotate({leaf.rot} {leaf.x - 8} {leaf.y + 2})"
+				transform="rotate({leaf.rot} {leaf.x} {leaf.y})"
 			/>
 		{/each}
 	</svg>
@@ -68,7 +114,7 @@
 		<ol>
 			{#each awards as award (award.id)}
 				<li>
-					<span class="wreath">
+					<span class="wreath" style:--pull="{opticalPull[award.id] ?? 0}em">
 						{@render laurel(false)}
 						<span class="big">
 							{#if award.count > 1}<span class="times">{award.count}×</span>{/if}{award.name}
@@ -263,25 +309,30 @@
 	.awards li:last-child {
 		border-bottom: 1px solid var(--rule);
 	}
+	/* Laurels and gaps are in em so they scale with the award type. --gap is ink to ink. */
 	.wreath {
+		--gap: 0.09em;
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
 		min-width: 0;
-	}
-	.laurel {
-		width: clamp(18px, 2.6vw, 34px);
-		height: auto;
-		color: var(--gold);
-		flex: none;
-	}
-	.laurel.flip {
-		transform: scaleX(-1);
-	}
-	.big {
 		font-family: var(--font-display);
 		font-weight: 300;
 		font-size: clamp(1.9rem, 6.4vw, 5.2rem);
+	}
+	.laurel {
+		height: 0.74em;
+		width: auto;
+		color: var(--gold);
+		flex: none;
+		margin-right: var(--gap);
+	}
+	.laurel.flip {
+		transform: scaleX(-1);
+		margin-right: 0;
+		margin-left: calc(var(--gap) - var(--pull, 0em));
+	}
+	.big {
+		font-size: 1em;
 		line-height: 1;
 		letter-spacing: -0.03em;
 	}
