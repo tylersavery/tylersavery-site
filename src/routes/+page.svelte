@@ -294,10 +294,10 @@
 	.welcome p {
 		font-family: var(--font-display);
 		font-weight: 300;
-		font-size: clamp(1.35rem, 2.6vw, 2.1rem);
-		line-height: 1.3;
-		letter-spacing: -0.015em;
-		max-width: 34ch;
+		font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+		line-height: 1.38;
+		letter-spacing: -0.01em;
+		max-width: 42ch;
 		margin: 0;
 		text-wrap: pretty;
 	}
@@ -593,8 +593,8 @@
 			height: 112px;
 		}
 		.welcome p {
-			font-size: 1.25rem;
-			line-height: 1.35;
+			font-size: 1.125rem;
+			line-height: 1.42;
 		}
 		.awards li {
 			flex-direction: column;
