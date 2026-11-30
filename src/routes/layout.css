@@ -12,6 +12,11 @@
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
+html {
+	background: #0b0b0c;
+	color-scheme: dark;
+}
+
 body {
 	margin: 0;
 	font-family: var(--font-body);

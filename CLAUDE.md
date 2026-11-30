@@ -1,6 +1,6 @@
 # tylersavery-site
 
-Tyler's personal site: a simple, near-text page that sells him. Awards first, client logos in one colour, his three lanes (The Young Astronauts, VerifiedX, Building in the open), a few called-out projects with SURF first, a `/work` list, and a small contact section. Decided 2026-11-30; it replaces the card-table concept, which lives on the `card-table` branch. Plan and fact inventory: `~/tybrain/projects/tylersavery-site/plan.md` (§0b rulings and §6 facts still apply; the card system does not).
+Tyler's personal site: a simple, near-text page that sells him. Awards first, client logos in one colour, his three lanes (The Young Astronauts, VerifiedX, Building in the open), a few called-out projects with SURF first, a `/work` list, and a small contact section. Decided 2026-11-30 (direction B); it replaces the card-table concept, which lives on the `card-table` branch. Plan and fact inventory: `~/tybrain/projects/tylersavery-site/plan.md` (§0b rulings and §6 facts still apply; the card system does not).
 
 ## Run
 
@@ -13,8 +13,8 @@ Tyler's personal site: a simple, near-text page that sells him. Awards first, cl
 
 - `src/lib/content.ts`: every word and fact on the site. Pages only lay it out.
 - `src/lib/Logo.svelte`: one-colour marks from `static/logos/<slug>.svg` (inlined, `currentColor`); falls back to the name in type. `static/logos/SOURCES.md` records where each logo came from.
-- `/a`, `/b`, `/c`: the three directions under review (editorial white, dark with laurels, narrow text). `/` lists them. Once Tyler picks one it becomes `/` and the other two are deleted.
-- `/work`: the full project list (stub).
+- `/`: the home page, direction B (dark, awards set large between laurels), picked by Tyler 2026-11-30. A (editorial white) and C (narrow text) are in git history at `230b1ab`.
+- `/work`: the full project list, same dark palette.
 
 ## Rules
 

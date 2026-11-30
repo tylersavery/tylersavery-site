@@ -4,60 +4,91 @@
 
 <svelte:head>
 	<title>Work · {person.name}</title>
-	<meta name="theme-color" content="#fbfaf7" />
+	<meta name="theme-color" content="#0b0b0c" />
 </svelte:head>
 
-<main class="page">
-	<p class="back"><a href="/">← {person.name}</a></p>
-	<h1>Work</h1>
-	<!-- PLACEHOLDER — Tyler writes the intro line and every project line. -->
-	<p class="sub">
-		Companies, clients and things built along the way. Stub: the full page comes after a direction
-		is picked.
-	</p>
+<div class="page">
+	<header class="top wrap">
+		<a href="/" class="mark">{person.name}</a>
+		<nav>
+			<a href="/work" aria-current="page">Work</a>
+			<a href="/#contact">Contact</a>
+		</nav>
+	</header>
 
-	<ol>
-		{#each projects as project (project.slug)}
-			<li class:redacted={project.redacted}>
-				<span class="name">
-					{#if project.href}<a href={project.href}>{project.name}</a>{:else}{project.name}{/if}
-				</span>
-				<span class="role">{project.role}</span>
-				<span class="years">{project.years}</span>
-				<span class="line">
-					{#if project.redacted}<span class="bar" aria-label="Redacted"
-						></span>{:else}{project.line || '—'}{/if}
-				</span>
-			</li>
-		{/each}
-	</ol>
-</main>
+	<main class="wrap">
+		<h1>Work</h1>
+		<!-- PLACEHOLDER — Tyler writes the intro line and every project line. -->
+		<p class="sub">Companies, clients and things built along the way.</p>
+
+		<ol>
+			{#each projects as project (project.slug)}
+				<li>
+					<span class="name">
+						{#if project.href}<a href={project.href}>{project.name}</a>{:else}{project.name}{/if}
+					</span>
+					<span class="role">{project.role}</span>
+					<span class="years">{project.years}</span>
+					<span class="line">
+						{#if project.redacted}<span class="bar" aria-label="Redacted"
+							></span>{:else}{project.line}{/if}
+					</span>
+				</li>
+			{/each}
+		</ol>
+	</main>
+</div>
 
 <style>
-	:global(body:has(.page)) {
-		background: #fbfaf7;
-	}
 	.page {
-		max-width: 960px;
-		margin: 0 auto;
-		padding: 40px 24px 120px;
-		color: #121212;
+		--ink: #f3f1ec;
+		--muted: #8b8a86;
+		--rule: #26262a;
+		--gold: #d8c08a;
+		background: #0b0b0c;
+		color: var(--ink);
+		min-height: 100vh;
 	}
-	.back a {
-		color: #6b6b6b;
+	.wrap {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding-inline: 32px;
+	}
+	.top {
+		display: flex;
+		justify-content: space-between;
+		padding-block: 28px;
+	}
+	.mark {
 		text-decoration: none;
-		font-size: 0.9rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+	.top nav {
+		display: flex;
+		gap: 28px;
+	}
+	.top nav a {
+		text-decoration: none;
+		color: var(--muted);
+	}
+	.top nav a[aria-current='page'] {
+		color: var(--ink);
+	}
+	main {
+		padding-block: 48px 120px;
 	}
 	h1 {
 		font-family: var(--font-display);
-		font-weight: 400;
-		font-size: clamp(2.4rem, 6vw, 4rem);
-		letter-spacing: -0.02em;
-		margin: 40px 0 8px;
+		font-weight: 300;
+		font-size: clamp(2.6rem, 7vw, 5rem);
+		letter-spacing: -0.03em;
+		line-height: 1;
+		margin: 0 0 16px;
 	}
 	.sub {
-		color: #6b6b6b;
-		margin: 0 0 48px;
+		color: var(--muted);
+		margin: 0 0 56px;
 	}
 	ol {
 		list-style: none;
@@ -66,38 +97,43 @@
 	}
 	li {
 		display: grid;
-		grid-template-columns: 1.3fr 1fr 0.6fr 1.6fr;
-		gap: 16px;
+		grid-template-columns: 1.3fr 1fr 0.5fr 1.6fr;
+		gap: 20px;
 		align-items: baseline;
-		padding: 16px 0;
-		border-top: 1px solid #e4e1da;
+		padding: 18px 0;
+		border-top: 1px solid var(--rule);
+	}
+	li:last-child {
+		border-bottom: 1px solid var(--rule);
 	}
 	.name {
 		font-family: var(--font-display);
-		font-size: 1.25rem;
+		font-size: 1.35rem;
+		letter-spacing: -0.01em;
 	}
 	.name a {
 		text-underline-offset: 4px;
+		text-decoration-color: var(--gold);
 	}
 	.role,
 	.line {
-		color: #3a3a3a;
+		color: #c9c7c1;
 		font-size: 0.95rem;
 	}
 	.years {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		color: #6b6b6b;
+		color: var(--gold);
 	}
 	.bar {
 		display: inline-block;
 		width: 9em;
 		height: 0.9em;
-		background: #121212;
+		background: var(--ink);
 		vertical-align: -0.1em;
 	}
 	@media (max-width: 700px) {
-		.page {
+		.wrap {
 			padding-inline: 16px;
 		}
 		li {
@@ -113,6 +149,9 @@
 		}
 		.line {
 			grid-column: 1 / -1;
+		}
+		.line:empty {
+			display: none;
 		}
 	}
 </style>
