@@ -35,8 +35,9 @@ Tyler's personal site: a simple, near-text page that sells him. Awards first, cl
 
 ## Ship
 
-- **Non-prod:** the dev server on the tailnet (above). No GitHub remote and no Vercel project for this repo yet.
-- **Prod:** `tylersavery.com` (www on Vercel, currently serving the old `tylersavery/tylersavery-website`). Creating the GitHub repo, a Vercel project, or re-pointing the domain: ask Tyler first (`~/bin/drawbridge ask`). Target: live by Fri 2026-12-04.
+- **Repo:** https://github.com/tylersavery/tylersavery-site (public). `card-table` branch keeps the shelved concept.
+- **Non-prod:** Vercel project `tylersavery-site` in team `tylersavery87s-projects` → https://tylersavery-site.vercel.app. Deploy after each verified change with `vercel deploy --yes --scope tylersavery87s-projects` (Vercel CLI at `~/Library/pnpm/vercel`). Git auto-deploys start once the Vercel GitHub App has the repo (bench #2674), then `vercel git connect`.
+- **Prod:** `tylersavery.com` + `www`, still attached to the old `tylersavery-website` project in the same team. Moving the domains to `tylersavery-site` is prod: ask Tyler first (`~/bin/drawbridge ask`). Target: live by Fri 2026-12-04.
 
 ## Gotchas
 
