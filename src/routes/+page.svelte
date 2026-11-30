@@ -299,6 +299,7 @@
 		letter-spacing: -0.015em;
 		max-width: 34ch;
 		margin: 0;
+		text-wrap: pretty;
 	}
 	.awards {
 		padding-block: 64px 96px;
@@ -590,6 +591,10 @@
 		.headshot {
 			width: 112px;
 			height: 112px;
+		}
+		.welcome p {
+			font-size: 1.25rem;
+			line-height: 1.35;
 		}
 		.awards li {
 			flex-direction: column;

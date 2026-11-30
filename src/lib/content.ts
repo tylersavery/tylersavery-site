@@ -55,10 +55,9 @@ export const person = {
 	intro:
 		'Co-founder of The Young Astronauts and VerifiedX. Eighteen years shipping campaigns, platforms and products for artists, brands and founders.',
 	city: 'Toronto',
-	// PLACEHOLDER — Tyler writes. Two sentences at the top of the page: a welcome, then a little about him.
-	// Read by founders and non-technical readers alike. No family details unless he adds them.
+	// Tyler's words, approved 2026-11-30.
 	welcome:
-		"Hi, I'm Tyler, and thanks for stopping by. I'm a technologist and founder in Toronto who has spent eighteen years building the things behind creative work, and I still love it.",
+		"Hi, I'm Tyler, and thanks for stopping by. I'm a creative technologist and founder in Toronto who builds intuitive systems and interactive experiences. I've worked with some of the biggest brands in the world and some of the most interesting startups. I'm looking forward to working with you!",
 	// Tyler's photo, rendered by scripts/headshot.py from assets/headshot-original.jpg into static/headshot/.
 	// Variants: 'grey-contrast' (default), 'grey', 'colour'. Switching is this one word.
 	headshot: { variant: 'grey-contrast', alt: 'Tyler Savery' } as {
