@@ -195,13 +195,15 @@ export const featured: Project[] = [
 		slug: 'hdreye',
 		name: 'HDReye',
 		role: 'Co-founder',
-		line: ''
+		line: '',
+		href: 'https://www.hdreye.app/'
 	},
 	{
 		slug: 'storyplace',
 		name: 'Storyplace',
 		role: 'CTO',
-		line: ''
+		line: '',
+		href: 'https://www.storyplace.com/'
 	}
 ];
 

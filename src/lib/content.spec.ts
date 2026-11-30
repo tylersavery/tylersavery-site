@@ -68,6 +68,7 @@ describe('site content', () => {
 
 	it("Tyler's project lists, in his order", () => {
 		expect(featured.map((p) => p.slug)).toEqual(['surf-music', 'hdreye', 'storyplace']);
+		for (const p of featured) expect(p.href, p.slug).toMatch(/^https:\/\//);
 		expect(moreWork.map((p) => p.name)).toEqual([
 			'Dangerous Woman',
 			"Drake's Views",

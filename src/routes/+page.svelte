@@ -467,8 +467,9 @@
 		text-decoration-color: var(--gold);
 	}
 
+	/* The contact section below brings its own divider and top padding, so this section ends tight. */
 	.creative {
-		padding-block: 0 96px;
+		padding-block: 0 8px;
 	}
 	.creative article {
 		display: grid;
@@ -488,12 +489,6 @@
 	}
 	.creative h3 a {
 		text-decoration: none;
-	}
-	.creative h3 a:hover {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 8px;
-		text-decoration-color: var(--gold);
 	}
 	.creative .body p {
 		margin: 0 0 12px;
