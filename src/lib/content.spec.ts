@@ -84,11 +84,19 @@ describe('site content', () => {
 		for (const text of allCopy()) expect(text).not.toMatch(/Butterfly/);
 	});
 
-	it('LION-S stays minimal', () => {
-		const lion = projects.find((p) => p.slug === 'lion-s');
-		expect(lion?.redacted).toBe(true);
-		expect(lion?.line).toBe('');
-		expect(lion?.href).toBeUndefined();
+	it('LION-S stays minimal: one short line, no figures', () => {
+		const lion = moreWork.find((p) => p.slug === 'lion-s');
+		expect(lion?.line.length).toBeLessThanOrEqual(40);
+		expect(lion?.line).not.toMatch(/\d/);
+		expect(lion?.links).toBeUndefined();
+	});
+
+	it('every More work project has a one-line blurb and a link', () => {
+		for (const p of moreWork) {
+			expect(p.line.length, p.slug).toBeGreaterThan(0);
+			expect(p.line.length, p.slug).toBeLessThanOrEqual(46);
+			expect(p.href, p.slug).toMatch(/^https:\/\//);
+		}
 	});
 
 	it('creative: one to three items, A Theater Near You by its full name', () => {

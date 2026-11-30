@@ -30,15 +30,14 @@
 							>{:else}{project.name}{/if}
 					</span>
 					<span class="role">{project.role}</span>
-					<span class="years">{project.years}</span>
-					<span class="line">
-						{#if project.redacted}<span class="bar" aria-label="Redacted"
-							></span>{:else}{project.line}{#if project.links}<span class="links"
-									>{#each project.links as link (link.href)}<a
-											href={link.href}
-											{...linkAttrs(link.href)}>{link.label}</a
-										>{/each}</span
-								>{/if}{/if}
+					<span class="blurb">
+						<span class="line" title={project.line}>{project.line}</span>
+						{#if project.links}<span class="links"
+								>{#each project.links as link (link.href)}<a
+										href={link.href}
+										{...linkAttrs(link.href)}>{link.label}</a
+									>{/each}</span
+							>{/if}
 					</span>
 				</li>
 			{/each}
@@ -104,7 +103,7 @@
 	}
 	li {
 		display: grid;
-		grid-template-columns: 1.3fr 1fr 0.5fr 1.6fr;
+		grid-template-columns: 1.2fr 0.9fr 1.9fr;
 		gap: 20px;
 		align-items: baseline;
 		padding: 18px 0;
@@ -127,53 +126,44 @@
 		color: #c9c7c1;
 		font-size: 0.95rem;
 	}
-	.years {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--gold);
+	.blurb {
+		min-width: 0;
+	}
+	/* One line, always: the copy is kept short (a test caps it) and this guards narrow screens. */
+	.line {
+		display: block;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.links {
-		display: inline-flex;
-		gap: 14px;
-		margin-left: 12px;
+		display: flex;
+		gap: 16px;
+		margin-top: 6px;
+		font-size: 0.85rem;
 	}
 	.links a {
 		color: var(--ink);
 		text-underline-offset: 3px;
 		text-decoration-color: var(--gold);
 	}
-	.bar {
-		display: inline-block;
-		width: 9em;
-		height: 0.9em;
-		background: var(--ink);
-		vertical-align: -0.1em;
-	}
 	@media (max-width: 700px) {
 		.wrap {
 			padding-inline: 16px;
 		}
 		li {
-			grid-template-columns: 1fr auto;
-			gap: 2px 12px;
+			grid-template-columns: 1fr;
+			gap: 2px;
 		}
 		.role {
-			grid-column: 1;
+			font-size: 0.85rem;
+			color: var(--muted);
 		}
-		.years {
-			grid-column: 2;
-			grid-row: 1;
+		.blurb {
+			margin-top: 6px;
 		}
 		.line {
-			grid-column: 1 / -1;
-		}
-		.line:empty {
-			display: none;
-		}
-		.links {
-			margin-left: 0;
-			display: flex;
-			margin-top: 4px;
+			font-size: 0.9rem;
 		}
 	}
 

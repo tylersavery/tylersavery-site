@@ -37,13 +37,10 @@ export type Project = {
 	slug: string;
 	name: string;
 	role: string;
-	years: string;
 	line: string;
 	href?: string;
 	/** Extra links shown beside the project, such as store listings. */
 	links?: { label: string; href: string }[];
-	/** LION-S stays minimal and ominous: name and role only. */
-	redacted?: boolean;
 };
 
 export const person = {
@@ -191,7 +188,6 @@ export const featured: Project[] = [
 		slug: 'surf-music',
 		name: 'SURF Music',
 		role: 'CTO',
-		years: 'Five years',
 		line: 'The platform for music rights and deals, built from the ground up.',
 		href: 'https://discover.surf'
 	},
@@ -199,43 +195,39 @@ export const featured: Project[] = [
 		slug: 'hdreye',
 		name: 'HDReye',
 		role: 'Co-founder',
-		years: '2021–',
 		line: ''
 	},
 	{
 		slug: 'storyplace',
 		name: 'Storyplace',
 		role: 'CTO',
-		years: '2022',
 		line: ''
 	}
 ];
 
 // The More work page, in this order: recognisable names and award winners, then his ventures and
-// products, then smaller work.
+// products, then smaller work. Every line fits on one line (a test caps them). PLACEHOLDER — Tyler writes;
+// these stand-ins come from each project's own site or YA's project page, nothing invented.
 export const moreWork: Project[] = [
 	{
 		slug: 'dangerous-woman',
 		name: 'Dangerous Woman',
 		role: 'The Young Astronauts',
-		years: '',
-		// Ariana Grande case study. Not on theyoungastronauts.com as its own page; the link is YA's Ariana Grande page.
-		line: '',
+		line: 'The album campaign for Ariana Grande.',
+		// Not on theyoungastronauts.com as its own page; this is YA's Ariana Grande case study.
 		href: 'https://theyoungastronauts.com/projects/ariana-grande'
 	},
 	{
 		slug: 'drakes-views',
 		name: "Drake's Views",
 		role: 'The Young Astronauts',
-		years: '2016',
-		line: 'A meme generator for the album launch that the internet ran with.',
+		line: 'Meme generator for the album launch.',
 		href: 'https://theyoungastronauts.com/projects/drakes-views'
 	},
 	{
 		slug: 'nike-nba',
 		name: 'Nike × NBA',
 		role: 'The Young Astronauts',
-		years: '',
 		line: '“Heart of the City” jersey campaign.',
 		href: 'https://theyoungastronauts.com/projects/nike-nba'
 	},
@@ -243,40 +235,37 @@ export const moreWork: Project[] = [
 		slug: 'schitts-creek',
 		name: "Schitt's Creek",
 		role: 'The Young Astronauts',
-		years: 'Five seasons',
-		line: 'Title treatment and campaigns.',
+		line: 'Title treatment and campaigns, five seasons.',
 		href: 'https://theyoungastronauts.com/projects/schitts-creek'
 	},
 	{
 		slug: 'kids-in-the-hall',
 		name: 'The Kids in the Hall',
 		role: 'The Young Astronauts',
-		years: '',
-		line: 'Key art and trailer for the Prime Video return.',
+		line: 'Key art and trailer for Prime Video.',
 		href: 'https://theyoungastronauts.com/projects/kids-in-the-hall'
 	},
 	{
+		// Minimal, per the standing ruling: the firm's own one-line description, nothing more.
 		slug: 'lion-s',
 		name: 'LION-S',
 		role: 'Acting CTO',
-		years: '2025–',
-		line: '',
-		redacted: true
+		line: 'Systematic investment management.',
+		href: 'https://www.lion-s.com'
 	},
 	{
 		slug: 'bfly',
 		name: 'Bfly',
 		role: 'Co-founder',
-		years: '2025–',
-		line: '',
+		line: 'Save, spend and pay anyone, anywhere.',
 		href: 'https://befree.io'
 	},
 	{
 		slug: 'concours',
 		name: 'The Concours Club',
 		role: 'Lead developer',
-		years: '2019–',
-		line: 'Members app.',
+		line: 'Members app for an automotive country club.',
+		href: 'https://www.theconcoursclub.com/',
 		links: [
 			{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-concours-club/id1566606249' },
 			{
@@ -289,23 +278,22 @@ export const moreWork: Project[] = [
 		slug: 'beatport',
 		name: 'Beatport',
 		role: 'The Young Astronauts',
-		years: '2023–24',
-		line: ''
+		line: 'BPXX Capsule: twenty years of Beatport.',
+		href: 'https://capsule.beatport.com'
 	},
 	{
 		slug: 'swehl',
 		name: 'Swehl',
 		role: 'The Young Astronauts',
-		years: '2022',
-		line: '',
-		href: 'https://theyoungastronauts.com/projects/swehl'
+		line: 'A one-stop shop for breastfeeding.',
+		href: 'https://swehl.com'
 	},
 	{
 		slug: 'musicounts',
 		name: 'MusiCounts',
 		role: 'The Young Astronauts',
-		years: '2021',
-		line: ''
+		line: "For Canada's music education charity.",
+		href: 'https://musicounts.ca/en/'
 	}
 ];
 
