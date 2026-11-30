@@ -1,6 +1,16 @@
 <script lang="ts">
 	import Logo from '#lib/Logo.svelte';
-	import { awards, awardsLead, clients, contact, featured, lanes, person } from '#lib/content';
+	import {
+		awards,
+		awardsLead,
+		clients,
+		contact,
+		creative,
+		creativeTitle,
+		featured,
+		lanes,
+		person
+	} from '#lib/content';
 
 	// Leaves along one side of a laurel: an arc of small ellipses, mirrored for the other side.
 	const leaves = Array.from({ length: 7 }, (_, i) => {
@@ -78,7 +88,7 @@
 	<section class="clients" aria-label="Clients">
 		<ul class="wrap">
 			{#each clients as client (client.slug)}
-				<li><Logo slug={client.slug} name={client.name} tone="light" /></li>
+				<li><Logo slug={client.slug} name={client.name} scale={client.scale} tone="light" /></li>
 			{/each}
 		</ul>
 	</section>
@@ -100,6 +110,21 @@
 							<a href={link.href}>{link.label}</a>
 						{/each}
 					</p>
+				</div>
+			</article>
+		{/each}
+	</section>
+
+	<section class="creative wrap" aria-labelledby="b-creative">
+		<h2 id="b-creative" class="kicker">{creativeTitle}</h2>
+		{#each creative as work (work.slug)}
+			<article>
+				{#if work.image}<img src={work.image.src} alt={work.image.alt} loading="lazy" />{/if}
+				<div class="ctext">
+					<p class="proof">{work.status}</p>
+					<h3>{work.name}</h3>
+					<p class="prole">{work.role}&ensp;/&ensp;{work.years}</p>
+					{#if work.line}<p class="cline-s">{work.line}</p>{/if}
 				</div>
 			</article>
 		{/each}
@@ -324,6 +349,36 @@
 		text-decoration-color: var(--gold);
 	}
 
+	.creative {
+		padding-block: 0 96px;
+	}
+	.creative article {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 48px;
+		align-items: center;
+		margin-bottom: 32px;
+	}
+	.creative img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 6px;
+		border: 1px solid var(--rule);
+		display: block;
+	}
+	.creative h3 {
+		font-family: var(--font-display);
+		font-weight: 300;
+		font-size: clamp(2rem, 4.4vw, 3.6rem);
+		letter-spacing: -0.03em;
+		line-height: 1.02;
+		margin: 10px 0 12px;
+	}
+	.creative .cline-s {
+		color: #c9c7c1;
+		line-height: 1.6;
+	}
 	.work {
 		padding-block: 0 96px;
 	}
@@ -400,6 +455,10 @@
 		.lanes article {
 			grid-template-columns: 1fr;
 			gap: 12px;
+		}
+		.creative article {
+			grid-template-columns: 1fr;
+			gap: 20px;
 		}
 		.tiles {
 			grid-template-columns: repeat(2, 1fr);

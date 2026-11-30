@@ -1,6 +1,16 @@
 <script lang="ts">
 	import Logo from '#lib/Logo.svelte';
-	import { awards, awardsLead, clients, contact, featured, lanes, person } from '#lib/content';
+	import {
+		awards,
+		awardsLead,
+		clients,
+		contact,
+		creative,
+		creativeTitle,
+		featured,
+		lanes,
+		person
+	} from '#lib/content';
 </script>
 
 <svelte:head>
@@ -34,7 +44,7 @@
 		<h2 id="c-clients">For</h2>
 		<ul class="logos">
 			{#each clients as client (client.slug)}
-				<li><Logo slug={client.slug} name={client.name} /></li>
+				<li><Logo slug={client.slug} name={client.name} scale={client.scale} /></li>
 			{/each}
 		</ul>
 	</section>
@@ -56,6 +66,16 @@
 						</span>
 					{/if}
 				</dd>
+			{/each}
+		</dl>
+	</section>
+
+	<section aria-labelledby="c-creative">
+		<h2 id="c-creative">{creativeTitle}</h2>
+		<dl class="lanes">
+			{#each creative as work (work.slug)}
+				<dt>{work.name} <span class="dim">· {work.role}, {work.years}</span></dt>
+				<dd>{work.status}{work.line ? `. ${work.line}` : ''}</dd>
 			{/each}
 		</dl>
 	</section>

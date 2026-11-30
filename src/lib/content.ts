@@ -17,7 +17,8 @@ export type Award = {
 	question?: string;
 };
 
-export type Client = { slug: string; name: string };
+/** `scale` evens out optical weight: a heavy block wordmark sits smaller than a light script. */
+export type Client = { slug: string; name: string; scale?: number };
 
 export type LaneLink = { label: string; href: string; note?: string };
 
@@ -113,17 +114,17 @@ export const awards: Award[] = [
 // Mostly YA clients, from the projects on theyoungastronauts.com plus the vault's client list.
 // Logos live in static/logos/<slug>.svg, one colour; see static/logos/SOURCES.md.
 export const clients: Client[] = [
-	{ slug: 'nike', name: 'Nike' },
-	{ slug: 'nba', name: 'NBA' },
-	{ slug: 'drake', name: 'Drake' },
-	{ slug: 'ariana-grande', name: 'Ariana Grande' },
-	{ slug: 'prime-video', name: 'Prime Video' },
-	{ slug: 'schitts-creek', name: "Schitt's Creek" },
-	{ slug: 'kids-in-the-hall', name: 'The Kids in the Hall' },
-	{ slug: 'beatport', name: 'Beatport' },
-	{ slug: 'surf-music', name: 'SURF Music' },
-	{ slug: 'musicounts', name: 'MusiCounts' },
-	{ slug: 'madison-wells', name: 'Madison Wells' }
+	{ slug: 'nike', name: 'Nike', scale: 0.8 },
+	{ slug: 'nba', name: 'NBA', scale: 0.8 },
+	{ slug: 'drake-ovo-sound', name: 'Drake (OVO Sound)', scale: 1.05 },
+	{ slug: 'ariana-grande', name: 'Ariana Grande', scale: 1.15 },
+	{ slug: 'prime-video', name: 'Prime Video', scale: 1 },
+	{ slug: 'schitts-creek', name: "Schitt's Creek", scale: 1.1 },
+	{ slug: 'kids-in-the-hall', name: 'The Kids in the Hall', scale: 1 },
+	{ slug: 'beatport', name: 'Beatport', scale: 0.85 },
+	{ slug: 'surf', name: 'SURF Music', scale: 0.75 },
+	{ slug: 'musicounts', name: 'MusiCounts', scale: 1.1 },
+	{ slug: 'madison-wells', name: 'Madison Wells', scale: 1 }
 ];
 
 export const lanes: Lane[] = [
@@ -136,7 +137,7 @@ export const lanes: Lane[] = [
 		blurb:
 			'A creative and technology studio in Toronto and Los Angeles. Campaigns, film, design and the software underneath them.',
 		href: 'https://theyoungastronauts.com',
-		logo: 'young-astronauts',
+		logo: 'the-young-astronauts',
 		links: [{ label: 'theyoungastronauts.com', href: 'https://theyoungastronauts.com' }]
 	},
 	{
@@ -305,7 +306,7 @@ export const projects: Project[] = [
 		line: ''
 	},
 	{
-		slug: 'atny',
+		slug: 'a-theater-near-you',
 		name: 'A Theater Near You',
 		role: 'Writer & director',
 		years: '2009–',
@@ -314,6 +315,34 @@ export const projects: Project[] = [
 ];
 
 export const featured = projects.filter((p) => p.featured);
+
+export type CreativeWork = {
+	slug: string;
+	name: string;
+	role: string;
+	years: string;
+	status: string;
+	line: string;
+	image?: { src: string; alt: string };
+	href?: string;
+};
+
+// PLACEHOLDER — Tyler names this section. One item now, room for two or three.
+export const creativeTitle = 'Creative';
+
+// Always the full name "A Theater Near You"; never expand or abbreviate it any other way.
+export const creative: CreativeWork[] = [
+	{
+		slug: 'a-theater-near-you',
+		name: 'A Theater Near You',
+		role: 'Writer & director',
+		years: '2009–',
+		status: 'Feature film · script locked 2026',
+		// PLACEHOLDER — Tyler writes
+		line: '',
+		image: { src: '/creative/a-theater-near-you.jpg', alt: 'The A Theater Near You seal' }
+	}
+];
 
 export const contact = {
 	// The old site's public address. tylersavery.com's registration was flagged canceled on
@@ -326,7 +355,17 @@ export const contact = {
 
 /** Every string on the site, for the guard tests. */
 export function allCopy(): string[] {
-	return JSON.stringify({ person, awardsLead, awards, clients, lanes, projects, contact })
+	return JSON.stringify({
+		person,
+		awardsLead,
+		awards,
+		clients,
+		lanes,
+		projects,
+		creativeTitle,
+		creative,
+		contact
+	})
 		.split('"')
 		.filter((s) => s.trim().length > 0);
 }

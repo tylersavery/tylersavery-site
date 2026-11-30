@@ -1,6 +1,16 @@
 <script lang="ts">
 	import Logo from '#lib/Logo.svelte';
-	import { awards, awardsLead, clients, contact, featured, lanes, person } from '#lib/content';
+	import {
+		awards,
+		awardsLead,
+		clients,
+		contact,
+		creative,
+		creativeTitle,
+		featured,
+		lanes,
+		person
+	} from '#lib/content';
 </script>
 
 <svelte:head>
@@ -43,7 +53,7 @@
 		<h2 id="a-clients" class="label">Clients</h2>
 		<ul>
 			{#each clients as client (client.slug)}
-				<li><Logo slug={client.slug} name={client.name} /></li>
+				<li><Logo slug={client.slug} name={client.name} scale={client.scale} /></li>
 			{/each}
 		</ul>
 	</section>
@@ -67,6 +77,23 @@
 							</li>
 						{/each}
 					</ul>
+				</article>
+			{/each}
+		</div>
+	</section>
+
+	<section class="creative wrap" aria-labelledby="a-creative">
+		<h2 id="a-creative" class="label">{creativeTitle}</h2>
+		<div class="cgrid" style:--n={creative.length}>
+			{#each creative as work (work.slug)}
+				<article>
+					{#if work.image}<img src={work.image.src} alt={work.image.alt} loading="lazy" />{/if}
+					<div>
+						<h3>{work.name}</h3>
+						<p class="role">{work.role}&ensp;·&ensp;{work.years}</p>
+						<p class="status">{work.status}</p>
+						{#if work.line}<p class="cline-s">{work.line}</p>{/if}
+					</div>
 				</article>
 			{/each}
 		</div>
@@ -273,6 +300,42 @@
 		content: ' — ';
 	}
 
+	.cgrid {
+		display: grid;
+		grid-template-columns: repeat(min(var(--n), 3), 1fr);
+		gap: 32px;
+	}
+	.cgrid article {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 32px;
+		align-items: center;
+	}
+	.cgrid img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 4px;
+		display: block;
+	}
+	.cgrid h3 {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 2rem;
+		letter-spacing: -0.015em;
+		margin: 0 0 8px;
+	}
+	.cgrid .role {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin: 0 0 12px;
+	}
+	.cgrid .status,
+	.cgrid .cline-s {
+		margin: 0;
+		line-height: 1.6;
+	}
 	.work ol {
 		list-style: none;
 		margin: 0;
@@ -353,6 +416,11 @@
 		}
 		.clients li {
 			flex-basis: calc(100% / 3);
+		}
+		.cgrid,
+		.cgrid article {
+			grid-template-columns: 1fr;
+			gap: 20px;
 		}
 		.lanes .grid {
 			grid-template-columns: 1fr;

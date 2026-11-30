@@ -12,15 +12,16 @@
 	let {
 		slug,
 		name,
-		tone = 'dark'
-	}: { slug: string; name: string; tone?: 'dark' | 'light' } = $props();
+		tone = 'dark',
+		scale = 1
+	}: { slug: string; name: string; tone?: 'dark' | 'light'; scale?: number } = $props();
 
 	const svg = $derived(svgs[`/static/logos/${slug}.svg`]);
 	const png = $derived(pngs.has(`/static/logos/${slug}.png`));
 </script>
 
 {#if svg}
-	<span class="logo" role="img" aria-label={name}>{@html svg}</span>
+	<span class="logo" style:--logo-scale={scale} role="img" aria-label={name}>{@html svg}</span>
 {:else if png}
 	<img class="logo logo-png" class:light={tone === 'light'} src="/logos/{slug}.png" alt={name} />
 {:else}
@@ -31,7 +32,7 @@
 	.logo {
 		display: inline-flex;
 		align-items: center;
-		height: var(--logo-h, 28px);
+		height: calc(var(--logo-h, 28px) * var(--logo-scale, 1));
 		max-width: var(--logo-max-w, 140px);
 		color: inherit;
 	}
