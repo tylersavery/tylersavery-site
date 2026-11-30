@@ -61,12 +61,9 @@ describe('site content', () => {
 		expect(lion?.href).toBeUndefined();
 	});
 
-	it('creative: one to three items, real images, A Theater Near You by its full name', () => {
+	it('creative: one to three items, A Theater Near You by its full name', () => {
 		expect(creative.length).toBeGreaterThanOrEqual(1);
 		expect(creative.length).toBeLessThanOrEqual(3);
-		for (const w of creative) {
-			if (w.image) expect(existsSync(join('static', w.image.src)), w.image.src).toBe(true);
-		}
 		for (const text of allCopy()) expect(text).not.toMatch(/\bATNY\b/);
 		expect(creative[0].name).toBe('A Theater Near You');
 	});

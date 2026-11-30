@@ -313,7 +313,8 @@ export const projects: Project[] = [
 		name: 'A Theater Near You',
 		role: 'Writer & director',
 		years: '2009–',
-		line: 'A feature film, seventeen years in the making.'
+		line: 'A feature film, seventeen years in the making.',
+		href: 'https://www.atnymovie.com'
 	}
 ];
 
@@ -324,9 +325,8 @@ export type CreativeWork = {
 	name: string;
 	role: string;
 	years: string;
-	status: string;
+	kind: string;
 	line: string;
-	image?: { src: string; alt: string };
 	href?: string;
 };
 
@@ -340,10 +340,11 @@ export const creative: CreativeWork[] = [
 		name: 'A Theater Near You',
 		role: 'Writer & director',
 		years: '2009–',
-		status: 'Feature film · script locked 2026',
+		kind: 'Feature film',
 		// PLACEHOLDER — Tyler writes
 		line: '',
-		image: { src: '/creative/a-theater-near-you.jpg', alt: 'The A Theater Near You seal' }
+		// Tyler is adding a request-an-invite page there so the link isn't a dead end.
+		href: 'https://www.atnymovie.com'
 	}
 ];
 

@@ -125,12 +125,18 @@
 		<h2 id="b-creative" class="kicker">{creativeTitle}</h2>
 		{#each creative as work (work.slug)}
 			<article>
-				{#if work.image}<img src={work.image.src} alt={work.image.alt} loading="lazy" />{/if}
-				<div class="ctext">
-					<p class="proof">{work.status}</p>
-					<h3>{work.name}</h3>
+				<div class="head">
+					<p class="proof">{work.kind}</p>
+					<h3>
+						{#if work.href}<a href={work.href}>{work.name}</a>{:else}{work.name}{/if}
+					</h3>
+				</div>
+				<div class="body">
 					<p class="prole">{work.role}&ensp;/&ensp;{work.years}</p>
 					{#if work.line}<p class="cline-s">{work.line}</p>{/if}
+					{#if work.href}<a class="visit" href={work.href}
+							>{work.href.replace(/^https:\/\/(www\.)?/, '')} →</a
+						>{/if}
 				</div>
 			</article>
 		{/each}
@@ -392,30 +398,41 @@
 	}
 	.creative article {
 		display: grid;
-		grid-template-columns: 1.3fr 1fr;
-		gap: 48px;
-		align-items: center;
-		margin-bottom: 32px;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px 48px;
+		align-items: end;
+		padding: 36px 0;
+		border-block: 1px solid var(--rule);
 	}
-	.creative img {
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
-		border-radius: 6px;
-		border: 1px solid var(--rule);
-		display: block;
+	.creative article + article {
+		border-top: 0;
 	}
 	.creative h3 {
 		font-family: var(--font-display);
 		font-weight: 300;
-		font-size: clamp(2rem, 4.4vw, 3.6rem);
+		font-size: clamp(2.2rem, 5.6vw, 4.4rem);
 		letter-spacing: -0.03em;
-		line-height: 1.02;
-		margin: 10px 0 12px;
+		line-height: 1;
+		margin: 12px 0 0;
+	}
+	.creative h3 a {
+		text-decoration: none;
+	}
+	.creative h3 a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 8px;
+		text-decoration-color: var(--gold);
+	}
+	.creative .body p {
+		margin: 0 0 12px;
 	}
 	.creative .cline-s {
 		color: #c9c7c1;
 		line-height: 1.6;
+	}
+	.creative .visit {
+		color: var(--gold);
 	}
 	.work {
 		padding-block: 0 96px;
@@ -496,7 +513,7 @@
 		}
 		.creative article {
 			grid-template-columns: 1fr;
-			gap: 20px;
+			gap: 16px;
 		}
 		.tiles {
 			grid-template-columns: repeat(2, 1fr);
