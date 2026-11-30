@@ -364,7 +364,13 @@
 		font-size: 0.9rem;
 		color: #c9c7c1;
 		flex: none;
-		max-width: 260px;
+		max-width: 400px;
+	}
+	/* Each award's detail stays on one line on desktop; phones wrap it under the title. */
+	@media (min-width: 561px) {
+		.meta span {
+			white-space: nowrap;
+		}
 	}
 	.meta .for {
 		font-family: var(--font-mono);
@@ -448,7 +454,7 @@
 	.lanes .role {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		color: var(--muted);
+		color: var(--gold);
 		margin: 0;
 	}
 	.lanes .body p {

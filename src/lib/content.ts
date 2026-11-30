@@ -40,8 +40,6 @@ export type Project = {
 	role: string;
 	line: string;
 	href?: string;
-	/** Extra links shown beside the project, such as store listings. */
-	links?: { label: string; href: string }[];
 };
 
 export const person = {
@@ -152,7 +150,7 @@ export const lanes: Lane[] = [
 	{
 		id: 'vfx',
 		name: 'VerifiedX',
-		role: 'Co-founder',
+		role: 'Co-Founder & CTO',
 		// PLACEHOLDER — Tyler writes
 		blurb:
 			'Financial technology built on Bitcoin: a safer way for people to hold and move what they own.',
@@ -267,14 +265,7 @@ export const moreWork: Project[] = [
 		name: 'The Concours Club',
 		role: 'Lead developer',
 		line: 'Members app for an automotive country club.',
-		href: 'https://www.theconcoursclub.com/',
-		links: [
-			{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-concours-club/id1566606249' },
-			{
-				label: 'Google Play',
-				href: 'https://play.google.com/store/apps/details?id=com.shpdeveloper.concoursclub'
-			}
-		]
+		href: 'https://www.theconcoursclub.com/'
 	},
 	{
 		slug: 'beatport',

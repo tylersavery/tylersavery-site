@@ -89,7 +89,6 @@ describe('site content', () => {
 		const lion = moreWork.find((p) => p.slug === 'lion-s');
 		expect(lion?.line.length).toBeLessThanOrEqual(40);
 		expect(lion?.line).not.toMatch(/\d/);
-		expect(lion?.links).toBeUndefined();
 	});
 
 	it('every More work project has a one-line blurb and a link', () => {

@@ -32,16 +32,11 @@
 					<span class="role">{project.role}</span>
 					<span class="blurb">
 						<span class="line" title={project.line}>{project.line}</span>
-						{#if project.links}<span class="links"
-								>{#each project.links as link (link.href)}<a
-										href={link.href}
-										{...linkAttrs(link.href)}>{link.label}</a
-									>{/each}</span
-							>{/if}
 					</span>
 				</li>
 			{/each}
 		</ol>
+		<p class="back"><a href="/">← Back to home</a></p>
 	</main>
 </div>
 
@@ -136,16 +131,12 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
-	.links {
-		display: flex;
-		gap: 16px;
-		margin-top: 6px;
-		font-size: 0.85rem;
+	.back {
+		margin: 40px 0 0;
 	}
-	.links a {
+	.back a {
 		color: var(--ink);
-		text-underline-offset: 3px;
-		text-decoration-color: var(--gold);
+		text-decoration: none;
 	}
 	@media (max-width: 700px) {
 		.wrap {
