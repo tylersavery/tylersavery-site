@@ -37,8 +37,11 @@ Tyler's personal site: a simple, near-text page that sells him. Awards first, cl
 ## Ship
 
 - **Repo:** https://github.com/tylersavery/tylersavery-site (public). `card-table` branch keeps the shelved concept.
-- **Non-prod:** Vercel project `tylersavery-site` in team `tylersavery87s-projects` → https://tylersavery-site.vercel.app. Every push to `main` deploys there automatically (git connected 2026-11-30). For a hand deploy: `~/Library/pnpm/vercel deploy --prod --yes --scope tylersavery87s-projects`.
-- **Prod:** `tylersavery.com` + `www`, still attached to the old `tylersavery-website` project in the same team. Moving the domains to `tylersavery-site` is prod: ask Tyler first (`~/bin/drawbridge ask`). Target: live by Fri 2026-12-04.
+- **Prod: `main` is production.** The Vercel project `tylersavery-site` (team `tylersavery87s-projects`) serves https://www.tylersavery.com; `tylersavery.com` 308-redirects to `www`. Went live 2026-11-30 (Tyler's yes on #2686). Every push to `main` deploys to prod, so per the ship policy: work on a branch, and ask Tyler (`~/bin/drawbridge ask`) before merging to `main`.
+- **Non-prod:** push a branch; Vercel builds a preview for it (preview URLs sit behind Vercel login, so for Tyler's phone use the tailnet dev server or send screenshots). `https://tylersavery-site.vercel.app` follows prod.
+- **Rollback:** the old site's Vercel project `tylersavery-website` is kept, domainless. Moving `tylersavery.com` (redirect to `www`, 308) and `www.tylersavery.com` back to it via the Vercel API restores the old site in seconds.
+- **DNS is Cloudflare** (token `cloudflare-tylersavery` in the Agents vault). The web records (apex A 216.198.79.193, `www` CNAME to vercel-dns) already point at Vercel; domain moves happen in Vercel, not DNS. Never touch the mail records: Google MX, root SPF, `google._domainkey`, `_dmarc`, Resend's `send.*` and `resend._domainkey`, `mail.*`.
+- **Old paths:** `/contact`, `/project/*` and `/random` from the previous site redirect (308) via `src/hooks.server.ts`.
 
 ## Gotchas
 
