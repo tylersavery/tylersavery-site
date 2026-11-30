@@ -12,9 +12,10 @@ Tyler's personal site: a simple, near-text page that sells him. Awards first, cl
 ## Layout
 
 - `src/lib/content.ts`: every word and fact on the site. Pages only lay it out.
+- `scripts/headshot.py` and `scripts/favicons.py` rebuild the headshot variants and favicon options (Python venv with Pillow / fonttools; see each file's header). Tyler's original photo is `assets/headshot-original.jpg`.
 - `src/lib/Logo.svelte`: one-colour marks from `static/logos/<slug>.svg` (inlined, `currentColor`); falls back to the name in type. `static/logos/SOURCES.md` records where each logo came from.
 - `/`: the home page, direction B (dark, awards set large between laurels), picked by Tyler 2026-11-30. A (editorial white) and C (narrow text) are in git history at `230b1ab`.
-- `/work`: the full project list, same dark palette.
+- `/work`: More work, Tyler's ordered list (`moreWork` in content.ts), same dark palette.
 
 ## Rules
 
@@ -36,7 +37,7 @@ Tyler's personal site: a simple, near-text page that sells him. Awards first, cl
 ## Ship
 
 - **Repo:** https://github.com/tylersavery/tylersavery-site (public). `card-table` branch keeps the shelved concept.
-- **Non-prod:** Vercel project `tylersavery-site` in team `tylersavery87s-projects` → https://tylersavery-site.vercel.app. Deploy after each verified change with `vercel deploy --prod --yes --scope tylersavery87s-projects` (Vercel CLI at `~/Library/pnpm/vercel`): `--prod` only moves the project's own `tylersavery-site.vercel.app` alias while tylersavery.com is still on the old project, and plain preview URLs sit behind a Vercel login. Once the domain moves here, `--prod` is prod: ask first. Git auto-deploys start once the Vercel GitHub App has the repo (bench #2674), then `vercel git connect`.
+- **Non-prod:** Vercel project `tylersavery-site` in team `tylersavery87s-projects` → https://tylersavery-site.vercel.app. Every push to `main` deploys there automatically (git connected 2026-11-30). For a hand deploy: `~/Library/pnpm/vercel deploy --prod --yes --scope tylersavery87s-projects`.
 - **Prod:** `tylersavery.com` + `www`, still attached to the old `tylersavery-website` project in the same team. Moving the domains to `tylersavery-site` is prod: ask Tyler first (`~/bin/drawbridge ask`). Target: live by Fri 2026-12-04.
 
 ## Gotchas
