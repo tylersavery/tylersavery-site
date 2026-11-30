@@ -625,9 +625,33 @@
 		.tiles {
 			grid-template-columns: 1fr;
 		}
-		.lanes,
+		/* Phones: about half the desktop rhythm between sections, so it breathes without long gaps. */
+		.kicker {
+			margin-bottom: 20px;
+		}
+		.awards {
+			padding-block: 32px 48px;
+		}
+		.intro {
+			padding-bottom: 48px;
+		}
+		.clients {
+			padding-block: 28px;
+		}
+		.lanes {
+			padding-block: 32px 48px;
+		}
+		.lanes article {
+			padding: 24px 0;
+		}
+		.work {
+			padding-bottom: 48px;
+		}
+		.creative article {
+			padding: 24px 0;
+		}
 		.contact {
-			padding-block: 64px;
+			padding-block: 48px 64px;
 		}
 	}
 
